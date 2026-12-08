@@ -53,11 +53,11 @@ def load_settings(env_file: Path = ROOT / ".env") -> Settings:
     gated = os.environ.get("STANDIN_GATED_TOOLS", "")
     return Settings(
         mode=os.environ.get("ZOOMINFO_MODE", "standin").strip().lower() or "standin",
-        zoominfo_client_id=os.environ.get("ZOOMINFO_CLIENT_ID", ""),
-        zoominfo_client_secret=os.environ.get("ZOOMINFO_CLIENT_SECRET", ""),
+        zoominfo_client_id=os.environ.get("ZOOMINFO_CLIENT_ID", "").strip().strip('"').strip(),
+        zoominfo_client_secret=os.environ.get("ZOOMINFO_CLIENT_SECRET", "").strip().strip('"').strip(),
         zoominfo_token_url=os.environ.get("ZOOMINFO_TOKEN_URL", Settings.zoominfo_token_url),
         zoominfo_api_base=os.environ.get("ZOOMINFO_API_BASE", Settings.zoominfo_api_base),
-        anthropic_api_key=os.environ.get("AI_API_KEY", "") or os.environ.get("ANTHROPIC_API_KEY", ""),
+        anthropic_api_key=(os.environ.get("AI_API_KEY", "") or os.environ.get("ANTHROPIC_API_KEY", "")).strip().strip('"').strip(),
         run_credit_budget=int(os.environ.get("RUN_CREDIT_BUDGET", "9") or 9),
         standin_gated_tools=[t.strip() for t in gated.split(",") if t.strip()],
     )
