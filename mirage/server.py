@@ -3,6 +3,8 @@
 Runs are kept in memory only (ZoomInfo's terms ban automated caching), so a
 restart clears them.
 """
+import threading
+import time
 from datetime import date
 from typing import Dict, List, Optional
 
@@ -117,6 +119,7 @@ def _get(run_id: str) -> Run:
 
 @app.get("/api/config")
 def config():
+    _ensure_today()
     s = load_settings()
     seller = load_json("seller.json")
     return {"mode": s.mode, "live_ready": s.live_ready, "writer": "claude" if s.claude_enabled else "template",
@@ -156,16 +159,27 @@ def _shared_review() -> Dict:
 def _prepare_shared_review() -> None:
     """A free host sleeps when idle and loses the in-memory review, so a shared link starts today's review
     as soon as it wakes. The first visitor sees it being prepared instead of an empty Home."""
-    if not shared_demo.enabled():
+    _ensure_today()
+
+
+def _ensure_today() -> None:
+    """Shared link: start today's review in the background if there isn't one yet. Called at startup and on
+    each config or workspace request, so a server kept awake rolls over to a new review each day. After a
+    failed attempt it waits 30 minutes before trying again."""
+    if not shared_demo.enabled() or STATE["review_status"] == "running":
         return
-    import threading
+    if STATE["latest_day"] == date.today() and STATE["review_status"] == "ready":
+        return
+    now = time.time()
+    if STATE["review_status"] == "failed" and now - STATE.get("last_attempt", 0) < 1800:
+        return
+    STATE["review_status"], STATE["last_attempt"] = "running", now
 
     def work():
         try:
             _shared_review()
         except Exception:  # the visitor can still run it from Account review, which shows the error
-            pass
-    STATE["review_status"] = "running"
+            STATE["review_status"] = "failed"
     threading.Thread(target=work, daemon=True).start()
 
 
@@ -196,6 +210,7 @@ def _create_run(req: RunRequest):
 
 @app.get("/api/workspace")
 def workspace():
+    _ensure_today()
     out = _workspace().to_dict()
     out["latest_run"] = STATE["latest_run"] if STATE["latest_run"] in RUNS else None
     out["review_status"] = STATE["review_status"]

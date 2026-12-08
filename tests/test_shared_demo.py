@@ -21,6 +21,7 @@ def shared(monkeypatch):
     monkeypatch.setitem(server.STATE, "latest_run", None)
     monkeypatch.setitem(server.STATE, "latest_day", None)
     monkeypatch.setitem(server.STATE, "workspace", None)
+    monkeypatch.setitem(server.STATE, "review_status", "idle")
     return TestClient(server.app), guard
 
 
@@ -92,3 +93,19 @@ def test_review_starts_when_the_server_wakes(shared):
                 break
             time.sleep(0.1)
         assert ws["review_status"] == "ready" and ws["latest_run"]
+
+
+def test_a_server_kept_awake_rolls_over_to_a_new_day(shared):
+    import time
+    from datetime import date, timedelta
+    client, _ = shared
+    first = client.post("/api/runs", json={}).json()["run_id"]
+    server.STATE["review_status"] = "ready"
+    server.STATE["latest_day"] = date.today() - timedelta(days=1)  # pretend the review is from yesterday
+    client.get("/api/config")  # an uptime ping
+    for _ in range(50):
+        ws = client.get("/api/workspace").json()
+        if ws["review_status"] == "ready" and ws["latest_run"] != first:
+            break
+        time.sleep(0.1)
+    assert ws["latest_run"] != first and server.STATE["latest_day"] == date.today()

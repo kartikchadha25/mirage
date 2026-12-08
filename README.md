@@ -72,7 +72,7 @@ To have the AI model write drafts and run the assistant, set `AI_API_KEY` in `.e
 
 The hosted link runs the same code with `SHARED_DEMO=1`. One ZoomInfo account and one AI key serve every visitor, so the server limits what visitors can spend:
 
-- **One review a day.** The server starts the account review as soon as it wakes (about 9 credits and a minute), and Home shows it being prepared. Everyone after that sees the same run. It is held in memory only, like every run, so when the free host sleeps and wakes, it runs a new one.
+- **One review a day.** The server starts the account review as soon as it wakes (about 9 credits and a minute), and Home shows it being prepared. Everyone after that sees the same run. It is held in memory only, like every run, so when the free host sleeps and wakes, it runs a new one. An uptime monitor visits `/api/config` every 5 minutes to keep the host awake; on the first request of a new day the server starts that day's review in the background.
 - **A start-here guide.** Home shows a three-step guide (Account review, Find audiences, Outreach) that a visitor can hide.
 - **Daily caps.** After the review, visitors can spend 15 paid credits a day (Verify clicks, approved enrichments, picking a company) and ask 25 assistant questions. Free searches have no cap. Past a cap, the app says so and everything else keeps working.
 - **Credit floor.** When ZoomInfo's own balance header shows fewer than 300 credits left, the app switches to the stand-in data and says so on the sign-in screen. That way the link keeps working after the live credits are used.
@@ -168,7 +168,7 @@ A signal counts only when it comes from a call and is dated within 90 days. Othe
 ## Tests and evals
 
 ```bash
-.venv/bin/python -m pytest -q          # 83 tests, no network, no keys
+.venv/bin/python -m pytest -q          # 84 tests, no network, no keys
 .venv/bin/python -m evals.run_evals    # scores against hand labels; --write saves evals/results.md
 ```
 
