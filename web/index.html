@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mirage · Meridian Supply</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20261207n">
+</head>
+<body>
+  <!-- Sign-in: simulated for the demo, no password and no real account -->
+  <section id="signin" class="signin hidden">
+    <div class="signin-card">
+      <div class="brandmark"><span class="logo">M</span><div><div class="title">Mirage</div><div class="subtitle">Meridian Supply · sales workspace</div></div></div>
+      <h1>Sign in</h1>
+      <label class="field">Work email<input id="signin-email" type="text" value="jordan.reyes@meridiansupply.example" autocomplete="off"></label>
+      <button id="signin-btn" class="primary wide">Continue with company SSO</button>
+      <div class="fine">Simulated sign-in for this demo. There is no password and no real account. Mirage is an in-house tool for Meridian Supply, a made-up supply chain automation company.</div>
+      <div id="shared-note" class="fine hidden"></div>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brandmark"><span class="logo">M</span><div><div class="title">Mirage</div><div class="subtitle">Meridian Supply</div></div></div>
+      <nav class="nav">
+        <a href="#/home" data-view="home">Home</a>
+        <a href="#/find" data-view="find">Find audiences <span class="zi-tag">ZoomInfo</span></a>
+        <a href="#/accounts" data-view="accounts">Account review</a>
+        <a href="#/outreach" data-view="outreach">Outreach <span id="nav-drafts" class="count"></span></a>
+        <a href="#/activity" data-view="activity">ZoomInfo activity</a>
+        <a href="#/settings" data-view="settings">Settings</a>
+      </nav>
+      <div class="nav-section">ZoomInfo features</div>
+      <div id="feature-list" class="features"></div>
+      <div class="me">
+        <div class="avatar">JR</div>
+        <div><div class="me-name">Jordan R.</div><div class="me-role">Enterprise AE · EMEA + North America</div></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div><div id="page-title" class="page-title">Home</div><div id="page-sub" class="page-sub"></div></div>
+        <div class="top-right">
+          <span id="zi-status" class="zi-status"><span class="dot"></span><span class="txt">ZoomInfo</span></span>
+          <span id="data-badge" class="pill"></span>
+          <button id="layer-btn" type="button" class="ghost on">ZoomInfo layer: on</button>
+          <button id="signout" type="button" class="ghost">Sign out</button>
+        </div>
+      </header>
+
+      <div class="legend layer-only">
+        <span class="chip zi">ZoomInfo</span><span class="legend-txt">came from a ZoomInfo call</span>
+        <span class="chip gap has-pop" tabindex="0">R1–R7
+          <span class="pop" role="tooltip"><b>Recommendations in zoominfo-improvements.md</b>
+            <span><i>R1</i> AI research that cites ZoomInfo's own records</span>
+            <span><i>R2</i> Signals filtered to what the seller sells</span>
+            <span><i>R3</i> The cost of each call, before and after</span>
+            <span><i>R4</i> "What changed in my book" as one call</span>
+            <span><i>R5</i> One contract across the API and the MCP</span>
+            <span><i>R6</i> Confidence and contactability per field</span>
+            <span><i>R7</i> Company matching and buying-group coverage</span>
+          </span></span><span class="legend-txt">where ZoomInfo fell short, tagged to a recommendation in zoominfo-improvements.md</span>
+      </div>
+
+      <section id="view-home" class="view"></section>
+      <section id="view-find" class="view"></section>
+      <section id="view-account" class="view"></section>
+      <section id="view-outreach" class="view"></section>
+      <section id="view-activity" class="view"></section>
+      <section id="view-settings" class="view"></section>
+
+      <!-- The Monday review. These IDs are used by the review renderers. -->
+      <section id="view-accounts" class="view">
+        <div class="view-head">
+          <div class="muted-light">Ranks your 12 named accounts, checks each buying committee, and verifies people before writing anything.</div>
+          <form id="run-form" class="run">
+            <label class="budget" title="Most credits this review may spend without asking you">Credit budget
+              <input id="budget" type="number" min="0" max="200" value="9"></label>
+            <button type="submit" id="run-btn" class="primary">Run review</button>
+          </form>
+        </div>
+        <section id="metrics" class="metrics"></section>
+        <main class="layout">
+          <section class="col-main">
+            <div id="empty" class="empty-state">
+              <div class="empty-title">Start this week's review</div>
+              <div class="empty-body">It ranks your target accounts, checks each buying committee, and verifies people before writing anything. You'll see the cost before any paid call.</div>
+            </div>
+            <div id="accounts"></div>
+            <div id="others"></div>
+            <div id="sendbar"></div>
+            <div id="details-wrap"></div>
+          </section>
+          <aside class="col-side">
+            <div class="assistant">
+              <div class="assistant-head">
+                <span>Ask the GTM assistant</span>
+                <span id="assistant-mode" class="pill small"></span>
+              </div>
+              <div id="chat" class="chat"><div class="hint">Run the review first. Then ask about any account.</div></div>
+              <form id="ask-form" class="ask">
+                <input id="ask-input" type="text" placeholder="Ask about any account in your book" autocomplete="off">
+                <button type="submit" id="ask-btn">Send</button>
+              </form>
+            </div>
+          </aside>
+        </main>
+      </section>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=20261207n"></script>
+  <script src="/static/views.js?v=20261207n"></script>
+</body>
+</html>

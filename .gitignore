@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+runs/
+*.pyc
+.pytest_cache/
+.DS_Store
+.claude/

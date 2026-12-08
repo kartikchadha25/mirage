@@ -1,0 +1,9 @@
+{
+  "_note": "Seat definitions for a supply chain automation sale. Order = enrichment priority.",
+  "seats": [
+    {"key": "champion", "label": "Champion", "departments": ["Supply Chain", "Operations"], "levels": ["Director", "VP"], "keywords": ["logistics", "fulfillment", "distribution", "supply chain", "warehouse"]},
+    {"key": "economic_buyer", "label": "Economic Buyer", "departments": ["Supply Chain", "Operations", "Finance"], "levels": ["C-Level"], "keywords": ["chief supply chain", "operating", "operations", "cfo", "chief financial"]},
+    {"key": "technical_evaluator", "label": "Technical Evaluator", "departments": ["IT", "Engineering"], "levels": ["C-Level", "VP", "Director"], "keywords": ["technology", "systems", "cio", "digital", "engineering"]},
+    {"key": "security_procurement", "label": "Security / Procurement", "departments": ["Security", "Procurement"], "levels": ["C-Level", "VP", "Director", "Manager"], "keywords": ["security", "ciso", "procurement", "sourcing"]}
+  ]
+}

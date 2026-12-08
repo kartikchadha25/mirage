@@ -1,0 +1,5 @@
+account_id,first_name,last_name,title,crm_role
+A01,Dana,Whitfield,"Director, Logistics Operations",champion
+A02,Elena,Brooks,"Director, Fulfillment Operations",champion
+A02,Devin,Shah,Procurement Manager,security_procurement
+A11,Alicia,Moreno,"Director, Supply Chain Automation",champion

@@ -1,0 +1,17 @@
+{
+  "_note": "Our own written findings from testing ZoomInfo's account_research MCP tool on 2026-12-06 (zoominfo-improvements.md, R1). Not ZoomInfo data and not a cached response. Mirage's REST app can't call the MCP tool itself (R5).",
+  "tested_on": "2026-12-06",
+  "accounts": {
+    "Kimberly-Clark": [
+      {"research_said": "No M&A risk detected", "scoops_show": "Its completed acquisition of Kenvue"},
+      {"research_said": "No dedicated Chief Supply Chain Officer", "scoops_show": "ZoomInfo's news names one"},
+      {"research_said": "After the GTM context was filled in: no supply chain initiatives", "scoops_show": "A 2026-12-01 Scoop on applying AI to supply planning"}
+    ],
+    "Procter & Gamble": [
+      {"research_said": "Insufficient data for the 90-day window", "scoops_show": "18 on-topic Scoops in the window, including the Intelligent Distribution Center program"}
+    ],
+    "The Home Depot": [
+      {"research_said": "CEO change, date not specified", "scoops_show": "Announced 2026-11-17, effective 2026-11-23"}
+    ]
+  }
+}

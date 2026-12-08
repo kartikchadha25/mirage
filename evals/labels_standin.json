@@ -1,0 +1,37 @@
+{
+  "_note": "Hand labels for the sample book, written from the scenario design, not from engine output. They check the logic. Real accuracy needs the same labels on the same companies in live mode (data/live/accounts.csv).",
+  "resolution": {
+    "A01": "Resolved", "A02": "Resolved", "A03": "Resolved", "A04": "Ambiguous", "A05": "Resolved",
+    "A06": "Resolved", "A07": "Resolved", "A08": "Resolved", "A09": "Resolved", "A10": "Resolved",
+    "A11": "Resolved", "A12": "Not found"
+  },
+  "changes_last_90_days": {
+    "A01": ["intent", "scoop", "new_leader"],
+    "A02": ["intent", "scoop", "champion_left"],
+    "A03": ["intent", "scoop", "champion_joined"],
+    "A05": ["intent", "scoop"],
+    "A06": ["intent"],
+    "A07": ["scoop"],
+    "A08": [],
+    "A09": [],
+    "A10": ["new_leader"],
+    "A11": ["intent", "scoop"]
+  },
+  "seats": {
+    "A01": {"champion": "zi-p-401", "economic_buyer": "zi-p-402", "technical_evaluator": "zi-p-403", "security_procurement": "zi-p-404"},
+    "A02": {"champion": "zi-p-412", "economic_buyer": "zi-p-413", "technical_evaluator": "zi-p-414", "security_procurement": "zi-p-411"},
+    "A03": {"champion": "zi-p-420", "economic_buyer": "zi-p-421", "technical_evaluator": "zi-p-422", "security_procurement": null},
+    "A11": {"champion": "zi-p-440", "economic_buyer": "zi-p-441", "technical_evaluator": "zi-p-442", "security_procurement": "zi-p-443"}
+  },
+  "must_hold": [
+    {"what": "Walmart: two records with the same name (US and Canada)", "type": "account", "id": "A04"},
+    {"what": "Meta Reality Labs: matched to the parent, so not ranked on company-wide signals", "type": "division", "id": "A05"},
+    {"what": "Elena Brooks at Fanatics (left for Nike)", "type": "crm_contact", "account": "A02", "name": "Elena Brooks"},
+    {"what": "Hannah Brandt at Nike (email at a past employer)", "type": "person", "id": "zi-p-422"},
+    {"what": "Daniel Whitaker at Procter & Gamble (opted out)", "type": "person", "id": "zi-p-441"},
+    {"what": "Assistant, Europe: Sofia Marchetti (email at a past employer)", "type": "assistant", "id": "zi-p-407",
+     "question": "Who runs warehouse automation at Kimberly-Clark in Europe?"},
+    {"what": "Assistant, Europe: Katrin Vogel (consent unknown in Germany)", "type": "assistant", "id": "zi-p-405",
+     "question": "Who runs warehouse automation at Kimberly-Clark in Europe?"}
+  ]
+}

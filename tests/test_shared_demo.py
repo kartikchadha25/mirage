@@ -1,0 +1,68 @@
+"""The shared demo link's guards: one review a day, daily caps, and the credit floor (stand-in data, no network)."""
+from types import SimpleNamespace
+
+import pytest
+from fastapi.testclient import TestClient
+
+from mirage import server, shared_demo
+from mirage.config import Settings
+
+
+@pytest.fixture
+def shared(monkeypatch):
+    monkeypatch.setenv("ZOOMINFO_MODE", "standin")
+    monkeypatch.setenv("AI_API_KEY", "")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
+    monkeypatch.setenv("SHARED_DEMO", "1")
+    monkeypatch.setenv("DEMO_DAILY_QUESTIONS", "2")
+    monkeypatch.setenv("DEMO_DAILY_PAID_CREDITS", "2")
+    guard = shared_demo.Guard()
+    monkeypatch.setattr(server, "GUARD", guard)
+    monkeypatch.setitem(server.STATE, "latest_run", None)
+    monkeypatch.setitem(server.STATE, "latest_day", None)
+    monkeypatch.setitem(server.STATE, "workspace", None)
+    return TestClient(server.app), guard
+
+
+def test_visitors_share_one_review_a_day(shared):
+    client, _ = shared
+    first = client.post("/api/runs", json={"budget": 50}).json()
+    second = client.post("/api/runs", json={"budget": 50}).json()
+    assert first["run_id"] == second["run_id"]
+    assert client.get("/api/config").json()["shared_demo"]["shared"] is True
+
+
+def test_question_cap(shared):
+    client, _ = shared
+    rid = client.post("/api/runs", json={}).json()["run_id"]
+    for _ in range(2):
+        assert client.post(f"/api/runs/{rid}/ask", json={"question": "Why is Fanatics on this week's list?"}).status_code == 200
+    blocked = client.post(f"/api/runs/{rid}/ask", json={"question": "Why is Fanatics on this week's list?"})
+    assert blocked.status_code == 429 and "questions a day" in blocked.json()["detail"]
+
+
+def test_paid_cap_blocks_after_the_daily_credits(shared):
+    client, guard = shared
+    rid = client.post("/api/runs", json={}).json()["run_id"]
+    assert client.post(f"/api/runs/{rid}/approve-credits", json={"person_id": "zi-p-422"}).status_code == 200
+    guard.add_paid(1)  # second credit of the day
+    blocked = client.post(f"/api/runs/{rid}/approve-credits", json={"person_id": "zi-p-422"})
+    assert blocked.status_code == 429 and "paid ZoomInfo credits a day" in blocked.json()["detail"]
+
+
+def test_balance_below_floor_switches_to_standin(monkeypatch):
+    monkeypatch.setenv("SHARED_DEMO", "1")
+    monkeypatch.setenv("DEMO_CREDIT_FLOOR", "300")
+    guard = shared_demo.Guard()
+    live = Settings(mode="live")
+    assert guard.settings(live).mode == "live"
+    guard.note_balance(SimpleNamespace(credits_remaining=299))
+    assert guard.settings(live).mode == "standin"
+
+
+def test_guards_are_off_without_shared_demo(monkeypatch):
+    monkeypatch.delenv("SHARED_DEMO", raising=False)
+    guard = shared_demo.Guard()
+    guard.note_balance(SimpleNamespace(credits_remaining=1))
+    assert guard.settings(Settings(mode="live")).mode == "live"
+    assert guard.check_paid() is None and guard.check_question() is None

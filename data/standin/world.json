@@ -1,0 +1,687 @@
+{
+ "_note": "Sample data. The company names are real targets for the demo story, but every person, email, signal and event here is made up, and every domain uses .example. None of it came from ZoomInfo. It is shaped like the public ZoomInfo GTM API docs so the engine code is the same in stand-in and live mode.",
+ "as_of": "2026-12-07",
+ "companies": [
+  {
+   "id": "zi-c-301",
+   "name": "Kimberly-Clark",
+   "domain": "kimberly-clark.example",
+   "industry": "Consumer goods",
+   "employees": 38000,
+   "country": "United States"
+  },
+  {
+   "id": "zi-c-302",
+   "name": "Fanatics",
+   "domain": "fanatics.example",
+   "industry": "Retail",
+   "employees": 18000,
+   "country": "United States"
+  },
+  {
+   "id": "zi-c-303",
+   "name": "Nike",
+   "domain": "nike.example",
+   "industry": "Apparel and footwear",
+   "employees": 79000,
+   "country": "United States"
+  },
+  {
+   "id": "zi-c-304",
+   "name": "Walmart",
+   "domain": "walmart.example",
+   "industry": "Retail",
+   "employees": 2100000,
+   "country": "United States",
+   "city": "Bentonville, AR"
+  },
+  {
+   "id": "zi-c-312",
+   "name": "Walmart",
+   "domain": "walmartcanada.example",
+   "industry": "Retail",
+   "employees": 100000,
+   "country": "Canada",
+   "city": "Mississauga, ON",
+   "parent_id": "zi-c-304"
+  },
+  {
+   "id": "zi-c-305",
+   "name": "Meta Platforms",
+   "domain": "meta.example",
+   "industry": "Internet and hardware",
+   "employees": 74000,
+   "country": "United States"
+  },
+  {
+   "id": "zi-c-306",
+   "name": "PepsiCo",
+   "domain": "pepsico.example",
+   "industry": "Food and beverage",
+   "employees": 318000,
+   "country": "United States"
+  },
+  {
+   "id": "zi-c-307",
+   "name": "The Home Depot",
+   "domain": "homedepot.example",
+   "industry": "Retail",
+   "employees": 465000,
+   "country": "United States"
+  },
+  {
+   "id": "zi-c-308",
+   "name": "Unilever",
+   "domain": "unilever.example",
+   "industry": "Consumer goods",
+   "employees": 128000,
+   "country": "United Kingdom"
+  },
+  {
+   "id": "zi-c-309",
+   "name": "Best Buy",
+   "domain": "bestbuy.example",
+   "industry": "Retail",
+   "employees": 85000,
+   "country": "United States"
+  },
+  {
+   "id": "zi-c-310",
+   "name": "Ulta Beauty",
+   "domain": "ulta.example",
+   "industry": "Retail",
+   "employees": 56000,
+   "country": "United States"
+  },
+  {
+   "id": "zi-c-311",
+   "name": "Procter & Gamble",
+   "domain": "pg.example",
+   "industry": "Consumer goods",
+   "employees": 108000,
+   "country": "United States"
+  },
+  {
+   "id": "zi-c-320",
+   "name": "Summit Apparel",
+   "domain": "summitapparel.example",
+   "industry": "Apparel",
+   "employees": 2400,
+   "country": "United States"
+  },
+  {
+   "id": "zi-c-321",
+   "name": "Northgate 3PL",
+   "domain": "northgate3pl.example",
+   "industry": "Logistics",
+   "employees": 3100,
+   "country": "Italy"
+  }
+ ],
+ "people": [
+  {
+   "id": "zi-p-401",
+   "first_name": "Dana",
+   "last_name": "Whitfield",
+   "title": "Director, Logistics Operations",
+   "department": "Supply Chain",
+   "level": "Director",
+   "company_id": "zi-c-301",
+   "country": "United States",
+   "start_date": "2020-04-06",
+   "email": "dana.whitfield@kimberly-clark.example",
+   "phone": "+1-555-0401",
+   "last_verified": "2026-11-18",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-402",
+   "first_name": "Marcus",
+   "last_name": "Oyelaran",
+   "title": "Chief Supply Chain Officer",
+   "department": "Supply Chain",
+   "level": "C-Level",
+   "company_id": "zi-c-301",
+   "country": "United States",
+   "start_date": "2026-11-09",
+   "email": "marcus.oyelaran@kimberly-clark.example",
+   "phone": "+1-555-0402",
+   "last_verified": "2026-11-24",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-403",
+   "first_name": "Nadia",
+   "last_name": "Fernsby",
+   "title": "VP, Supply Chain Technology",
+   "department": "IT",
+   "level": "VP",
+   "company_id": "zi-c-301",
+   "country": "United States",
+   "start_date": "2019-08-12",
+   "email": "nadia.fernsby@kimberly-clark.example",
+   "phone": "+1-555-0403",
+   "last_verified": "2026-11-02",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-404",
+   "first_name": "Tomas",
+   "last_name": "Reyes",
+   "title": "Director, Indirect Procurement",
+   "department": "Procurement",
+   "level": "Director",
+   "company_id": "zi-c-301",
+   "country": "United States",
+   "start_date": "2017-03-01",
+   "email": "tomas.reyes@kimberly-clark.example",
+   "phone": "+1-555-0404",
+   "last_verified": "2026-05-20",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-405",
+   "first_name": "Katrin",
+   "last_name": "Vogel",
+   "title": "Senior Director, Logistics EMEA",
+   "department": "Supply Chain",
+   "level": "Director",
+   "company_id": "zi-c-301",
+   "country": "Germany",
+   "start_date": "2021-02-01",
+   "email": "katrin.vogel@kimberly-clark.example",
+   "phone": "+1-555-0405",
+   "last_verified": "2026-11-10",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-406",
+   "first_name": "Oliver",
+   "last_name": "Grant",
+   "title": "Head of Distribution Center Automation",
+   "department": "Supply Chain",
+   "level": "Director",
+   "company_id": "zi-c-301",
+   "country": "United Kingdom",
+   "start_date": "2022-09-05",
+   "email": "oliver.grant@kimberly-clark.example",
+   "phone": "+1-555-0406",
+   "last_verified": "2026-11-21",
+   "opt_out": false
+  },
+  {
+   "id": "zi-p-407",
+   "first_name": "Sofia",
+   "last_name": "Marchetti",
+   "title": "Director, Warehouse Operations EMEA",
+   "department": "Supply Chain",
+   "level": "Director",
+   "company_id": "zi-c-301",
+   "country": "Italy",
+   "start_date": "2026-01-12",
+   "email": "sofia.marchetti@northgate3pl.example",
+   "phone": "+1-555-0407",
+   "last_verified": "2025-11-30",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-410",
+   "first_name": "Elena",
+   "last_name": "Brooks",
+   "title": "Senior Director, Global Logistics",
+   "department": "Supply Chain",
+   "level": "Director",
+   "company_id": "zi-c-303",
+   "country": "United States",
+   "start_date": "2026-11-10",
+   "email": "elena.brooks@nike.example",
+   "phone": "+1-555-0410",
+   "last_verified": "2026-11-20",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-411",
+   "first_name": "Devin",
+   "last_name": "Shah",
+   "title": "Procurement Manager",
+   "department": "Procurement",
+   "level": "Manager",
+   "company_id": "zi-c-302",
+   "country": "United States",
+   "start_date": "2021-06-01",
+   "email": "devin.shah@fanatics.example",
+   "phone": "+1-555-0411",
+   "last_verified": "2026-11-01",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-412",
+   "first_name": "Ryan",
+   "last_name": "Castellano",
+   "title": "VP, Fulfillment",
+   "department": "Supply Chain",
+   "level": "VP",
+   "company_id": "zi-c-302",
+   "country": "United States",
+   "start_date": "2023-02-13",
+   "email": "ryan.castellano@fanatics.example",
+   "phone": "+1-555-0412",
+   "last_verified": "2026-11-25",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-413",
+   "first_name": "Helen",
+   "last_name": "Okafor",
+   "title": "Chief Operating Officer",
+   "department": "Operations",
+   "level": "C-Level",
+   "company_id": "zi-c-302",
+   "country": "United States",
+   "start_date": "2018-05-01",
+   "email": "helen.okafor@fanatics.example",
+   "phone": "+1-555-0413",
+   "last_verified": "2026-08-09",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-414",
+   "first_name": "Leo",
+   "last_name": "Hartmann",
+   "title": "VP, Fulfillment Systems Engineering",
+   "department": "IT",
+   "level": "VP",
+   "company_id": "zi-c-302",
+   "country": "United States",
+   "start_date": "2020-10-19",
+   "email": "leo.hartmann@fanatics.example",
+   "phone": "+1-555-0414",
+   "last_verified": "2026-11-12",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-420",
+   "first_name": "Andre",
+   "last_name": "Wallace",
+   "title": "VP, Distribution",
+   "department": "Supply Chain",
+   "level": "VP",
+   "company_id": "zi-c-303",
+   "country": "United States",
+   "start_date": "2019-01-07",
+   "email": "andre.wallace@nike.example",
+   "phone": "+1-555-0420",
+   "last_verified": "2026-11-15",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-421",
+   "first_name": "Carla",
+   "last_name": "Jensen",
+   "title": "EVP, Global Operations",
+   "department": "Operations",
+   "level": "C-Level",
+   "company_id": "zi-c-303",
+   "country": "United States",
+   "start_date": "2016-06-01",
+   "email": "carla.jensen@nike.example",
+   "phone": "+1-555-0421",
+   "last_verified": "2026-10-20",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-422",
+   "first_name": "Hannah",
+   "last_name": "Brandt",
+   "title": "VP, Logistics Technology",
+   "department": "IT",
+   "level": "VP",
+   "company_id": "zi-c-303",
+   "country": "United States",
+   "start_date": "2025-06-02",
+   "email": "hannah.brandt@summitapparel.example",
+   "phone": "+1-555-0422",
+   "last_verified": "2025-04-10",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-430",
+   "first_name": "Grace",
+   "last_name": "Ndiaye",
+   "title": "SVP, Supply Chain Automation",
+   "department": "Supply Chain",
+   "level": "VP",
+   "company_id": "zi-c-304",
+   "country": "United States",
+   "start_date": "2020-03-02",
+   "email": "grace.ndiaye@walmart.example",
+   "phone": "+1-555-0430",
+   "last_verified": "2026-11-27",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-431",
+   "first_name": "Robert",
+   "last_name": "Klein",
+   "title": "Chief Supply Chain Officer",
+   "department": "Supply Chain",
+   "level": "C-Level",
+   "company_id": "zi-c-304",
+   "country": "United States",
+   "start_date": "2018-09-10",
+   "email": "robert.klein@walmart.example",
+   "phone": "+1-555-0431",
+   "last_verified": "2026-11-05",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-432",
+   "first_name": "Mei",
+   "last_name": "Tanaka",
+   "title": "VP, Supply Chain Technology",
+   "department": "IT",
+   "level": "VP",
+   "company_id": "zi-c-304",
+   "country": "United States",
+   "start_date": "2021-05-17",
+   "email": "mei.tanaka@walmart.example",
+   "phone": "+1-555-0432",
+   "last_verified": "2026-11-19",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-433",
+   "first_name": "Paul",
+   "last_name": "Andersen",
+   "title": "Director, Global Sourcing",
+   "department": "Procurement",
+   "level": "Director",
+   "company_id": "zi-c-304",
+   "country": "United States",
+   "start_date": "2019-02-25",
+   "email": "paul.andersen@walmart.example",
+   "phone": "+1-555-0433",
+   "last_verified": "2026-10-30",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-434",
+   "first_name": "Jean",
+   "last_name": "Tremblay",
+   "title": "VP, Logistics",
+   "department": "Supply Chain",
+   "level": "VP",
+   "company_id": "zi-c-312",
+   "country": "Canada",
+   "start_date": "2022-04-04",
+   "email": "jean.tremblay@walmartcanada.example",
+   "phone": "+1-555-0434",
+   "last_verified": "2026-11-08",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-440",
+   "first_name": "Alicia",
+   "last_name": "Moreno",
+   "title": "Director, Supply Chain Automation",
+   "department": "Supply Chain",
+   "level": "Director",
+   "company_id": "zi-c-311",
+   "country": "United States",
+   "start_date": "2020-07-13",
+   "email": "alicia.moreno@pg.example",
+   "phone": "+1-555-0440",
+   "last_verified": "2026-11-14",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-441",
+   "first_name": "Daniel",
+   "last_name": "Whitaker",
+   "title": "Chief Financial Officer",
+   "department": "Finance",
+   "level": "C-Level",
+   "company_id": "zi-c-311",
+   "country": "United States",
+   "start_date": "2021-01-04",
+   "email": "daniel.whitaker@pg.example",
+   "phone": "+1-555-0441",
+   "last_verified": "2026-11-02",
+   "opt_out": true
+  },
+  {
+   "id": "zi-p-442",
+   "first_name": "Priya",
+   "last_name": "Natarajan",
+   "title": "VP, Manufacturing Systems",
+   "department": "IT",
+   "level": "VP",
+   "company_id": "zi-c-311",
+   "country": "United States",
+   "start_date": "2022-03-14",
+   "email": "priya.natarajan@pg.example",
+   "phone": "+1-555-0442",
+   "last_verified": "2026-10-30",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-443",
+   "first_name": "Ines",
+   "last_name": "Costa",
+   "title": "Head of Security",
+   "department": "Security",
+   "level": "Director",
+   "company_id": "zi-c-311",
+   "country": "United States",
+   "start_date": "2023-05-01",
+   "email": "ines.costa@pg.example",
+   "phone": "+1-555-0443",
+   "last_verified": "2026-11-08",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-450",
+   "first_name": "Brian",
+   "last_name": "Cho",
+   "title": "Chief Supply Chain Officer",
+   "department": "Supply Chain",
+   "level": "C-Level",
+   "company_id": "zi-c-310",
+   "country": "United States",
+   "start_date": "2026-10-01",
+   "email": "brian.cho@ulta.example",
+   "phone": "+1-555-0450",
+   "last_verified": "2026-10-20",
+   "opt_out": null
+  }
+ ],
+ "intent": [
+  {
+   "company_id": "zi-c-301",
+   "topic": "Warehouse Automation",
+   "score": 86,
+   "date": "2026-11-28"
+  },
+  {
+   "company_id": "zi-c-301",
+   "topic": "Supply Chain Automation",
+   "score": 78,
+   "date": "2026-11-20"
+  },
+  {
+   "company_id": "zi-c-302",
+   "topic": "Supply Chain Automation",
+   "score": 81,
+   "date": "2026-11-26"
+  },
+  {
+   "company_id": "zi-c-303",
+   "topic": "Demand Planning",
+   "score": 72,
+   "date": "2026-10-25"
+  },
+  {
+   "company_id": "zi-c-304",
+   "topic": "Supply Chain Automation",
+   "score": 84,
+   "date": "2026-11-30"
+  },
+  {
+   "company_id": "zi-c-305",
+   "topic": "Supply Chain Automation",
+   "score": 68,
+   "date": "2026-11-21"
+  },
+  {
+   "company_id": "zi-c-306",
+   "topic": "Demand Planning",
+   "score": 75,
+   "date": "2026-11-24"
+  },
+  {
+   "company_id": "zi-c-308",
+   "topic": "Supply Chain Automation",
+   "score": 80,
+   "date": "2026-07-15"
+  },
+  {
+   "company_id": "zi-c-311",
+   "topic": "Supply Chain Automation",
+   "score": 82,
+   "date": "2026-11-25"
+  }
+ ],
+ "scoops": [
+  {
+   "id": "zi-s-1",
+   "company_id": "zi-c-301",
+   "type": "expansion",
+   "description": "Plans two new distribution centers in Europe in 2027",
+   "department": "Supply Chain",
+   "date": "2026-11-12"
+  },
+  {
+   "id": "zi-s-2",
+   "company_id": "zi-c-302",
+   "type": "hiring",
+   "description": "Is hiring 40 fulfillment and warehouse roles ahead of peak season",
+   "department": "Operations",
+   "date": "2026-11-18"
+  },
+  {
+   "id": "zi-s-3",
+   "company_id": "zi-c-303",
+   "type": "project",
+   "description": "Is consolidating its North American distribution centers",
+   "department": "Supply Chain",
+   "date": "2026-11-10"
+  },
+  {
+   "id": "zi-s-4",
+   "company_id": "zi-c-304",
+   "type": "expansion",
+   "description": "Is adding automated distribution centers in three regions",
+   "department": "Supply Chain",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "zi-s-5",
+   "company_id": "zi-c-305",
+   "type": "facilities",
+   "description": "Is building a new data center campus",
+   "department": "",
+   "date": "2026-10-30"
+  },
+  {
+   "id": "zi-s-6",
+   "company_id": "zi-c-307",
+   "type": "facilities",
+   "description": "Is opening a new flatbed distribution center",
+   "department": "Supply Chain",
+   "date": "2026-11-05"
+  },
+  {
+   "id": "zi-s-7",
+   "company_id": "zi-c-311",
+   "type": "project",
+   "description": "Is piloting autonomous mobile robots in two plants",
+   "department": "Manufacturing",
+   "date": "2026-09-20"
+  }
+ ],
+ "company_signals": {
+  "zi-c-301": [
+   {
+    "id": "zi-cs-1",
+    "type": "headcount",
+    "description": "Supply chain headcount up 9% in 6 months",
+    "date": "2026-11-30"
+   }
+  ],
+  "zi-c-302": [
+   {
+    "id": "zi-cs-2",
+    "type": "news",
+    "description": "Named fulfillment speed a top priority on its last earnings call",
+    "date": "2026-11-06"
+   }
+  ],
+  "zi-c-303": [
+   {
+    "id": "zi-cs-3",
+    "type": "news",
+    "description": "Announced a multi-year logistics modernization program",
+    "date": "2026-11-24"
+   }
+  ],
+  "zi-c-304": [
+   {
+    "id": "zi-cs-4",
+    "type": "headcount",
+    "description": "Automation engineering team doubled since January",
+    "date": "2026-11-26"
+   }
+  ]
+ },
+ "recommended": {
+  "zi-c-301": [
+   "zi-p-403"
+  ],
+  "zi-c-302": [
+   "zi-p-412"
+  ],
+  "zi-c-303": [
+   "zi-p-420"
+  ],
+  "zi-c-304": [
+   "zi-p-430"
+  ],
+  "zi-c-311": [
+   "zi-p-442"
+  ]
+ },
+ "under_management": [
+  "p:zi-p-402"
+ ],
+ "outcomes": {
+  "zi-p-401": "REPLIED",
+  "zi-p-402": "DELIVERED",
+  "zi-p-403": "REPLIED",
+  "zi-p-404": "BOUNCED",
+  "zi-p-406": "REPLIED",
+  "zi-p-410": "REPLIED",
+  "zi-p-411": "DELIVERED",
+  "zi-p-412": "REPLIED",
+  "zi-p-413": "WRONG_PERSON",
+  "zi-p-414": "DELIVERED",
+  "zi-p-420": "REPLIED",
+  "zi-p-421": "DELIVERED",
+  "zi-p-430": "REPLIED",
+  "zi-p-431": "DELIVERED",
+  "zi-p-432": "DELIVERED",
+  "zi-p-433": "DELIVERED",
+  "zi-p-440": "REPLIED",
+  "zi-p-442": "DELIVERED",
+  "zi-p-443": "DELIVERED"
+ }
+}

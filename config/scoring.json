@@ -1,0 +1,68 @@
+{
+  "_note": "Weights for the 'why now' score. Code ranks accounts with these; Claude never ranks. Later, ZoomInfo's own decision models would replace this step.",
+  "intent": {
+    "high": {
+      "min_score": 80,
+      "points": 30
+    },
+    "medium": {
+      "min_score": 70,
+      "points": 22
+    },
+    "low": {
+      "min_score": 60,
+      "points": 12
+    },
+    "extra_topic_points": 5
+  },
+  "scoop_points": {
+    "funding": 25,
+    "project": 18,
+    "expansion": 15,
+    "hiring": 15,
+    "cost": 15,
+    "facilities": 5,
+    "default": 8,
+    "Facilities Relocation / Expansion": 15,
+    "Project": 18,
+    "Pain Point": 15,
+    "Mergers & Acquisitions (M&A)": 12,
+    "Partnership": 10,
+    "Hiring Plans": 15,
+    "Funding": 15,
+    "Open Position": 0
+  },
+  "new_leader_points": 25,
+  "new_leader_departments": [
+    "Supply Chain",
+    "Operations",
+    "IT",
+    "Finance"
+  ],
+  "new_leader_levels": [
+    "C-Level",
+    "VP"
+  ],
+  "champion_left_points": 20,
+  "company_signal_points": 10,
+  "recency": [
+    {
+      "max_days": 30,
+      "factor": 1.0
+    },
+    {
+      "max_days": 60,
+      "factor": 0.8
+    },
+    {
+      "max_days": 90,
+      "factor": 0.6
+    }
+  ],
+  "strong_min_score": 40,
+  "strong_min_kinds": 2,
+  "champion_joined_points": 25,
+  "_scoop_note": "Live ZoomInfo scoop types are matched by name. A scoop of an unlisted type, or an Open Position, counts only if its text mentions a relevance keyword from seller.json; then it gets the default points.",
+  "max_scoops_counted": 3,
+  "max_new_leaders_counted": 2
+}

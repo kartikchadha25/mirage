@@ -1,0 +1,46 @@
+{
+  "_note": "A made-up seller, so nothing about a real employer goes into prompts or the repo.",
+  "company": "Meridian Supply",
+  "product": "Meridian, a supply chain automation platform that plans inventory, routes orders across warehouses and automates distribution center work",
+  "intent_topics": [
+    "Supply Chain Automation",
+    "Warehouse Automation",
+    "Demand Planning"
+  ],
+  "scoop_topic_ids": [
+    "178",
+    "102",
+    "321",
+    "225",
+    "34"
+  ],
+  "_scoop_topics_note": "ZoomInfo Scoop topic IDs from lookup('scoop-topics'): 178 Logistics / Supply Chain, 102 Automation, 321 Warehouse Operations (about the seller's space); 225 Acquisitions, 34 Facilities Relocation/Expansion (buying triggers for any seller)",
+  "signal_window_days": 90,
+  "top_k_accounts": 3,
+  "relevance_keywords": [
+    "supply chain",
+    "logistics",
+    "warehouse",
+    "distribution",
+    "fulfillment",
+    "fulfilment",
+    "inventory",
+    "manufacturing",
+    "procurement",
+    "sourcing",
+    "automation",
+    "plant",
+    "facility",
+    "facilities",
+    "transportation",
+    "freight",
+    "e-commerce",
+    "omnichannel",
+    "robotics",
+    "demand planning",
+    "supply planning",
+    "distribution center",
+    "operations robotics",
+    "order routing"
+  ]
+}

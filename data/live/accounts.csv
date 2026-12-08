@@ -1,0 +1,13 @@
+account_id,name,domain,owner,last_touch,email_domains
+L01,Kimberly-Clark,kimberly-clark.com,Account executive,2026-11-14,kcc.com
+L02,Fanatics,fanatics.com,Account executive,2026-10-22,
+L03,Nike,nike.com,Account executive,2026-09-30,
+L04,Walmart,,Account executive,2026-10-30,
+L05,Meta Reality Labs,meta.com,Account executive,2026-11-02,
+L06,PepsiCo,pepsico.com,Account executive,2026-08-19,
+L07,The Home Depot,homedepot.com,Account executive,2026-07-07,
+L08,Unilever,unilever.com,Account executive,2026-10-11,
+L09,Best Buy,bestbuy.com,Account executive,2026-06-30,
+L10,Ulta Beauty,ulta.com,Account executive,2026-09-01,
+L11,Procter & Gamble,pg.com,Account executive,2026-11-09,
+L12,Target,target.com,Account executive,2026-11-01,

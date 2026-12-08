@@ -1,0 +1,13 @@
+account_id,name,domain,owner,last_touch
+A01,Kimberly-Clark,kimberly-clark.example,Account executive,2026-11-14
+A02,Fanatics,fanatics.example,Account executive,2026-10-22
+A03,Nike,nike.example,Account executive,2026-09-30
+A04,Walmart,,Account executive,2026-10-30
+A05,Meta Reality Labs,meta.example,Account executive,2026-11-02
+A06,PepsiCo,pepsico.example,Account executive,2026-08-19
+A07,The Home Depot,homedepot.example,Account executive,2026-07-07
+A08,Unilever,unilever.example,Account executive,2026-10-11
+A09,Best Buy,bestbuy.example,Account executive,2026-06-30
+A10,Ulta Beauty,ulta.example,Account executive,2026-09-01
+A11,Procter & Gamble,pg.example,Account executive,2026-11-09
+A12,Orchard & Vine Grocers,orchardvine.example,Account executive,2026-04-02
