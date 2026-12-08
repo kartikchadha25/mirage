@@ -165,7 +165,7 @@ A signal counts only when it comes from a call and is dated within 90 days. Othe
 ## Tests and evals
 
 ```bash
-.venv/bin/python -m pytest -q          # 81 tests, no network, no keys
+.venv/bin/python -m pytest -q          # 82 tests, no network, no keys
 .venv/bin/python -m evals.run_evals    # scores against hand labels; --write saves evals/results.md
 ```
 

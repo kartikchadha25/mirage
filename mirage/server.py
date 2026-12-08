@@ -134,7 +134,9 @@ def create_run(req: RunRequest):
     with shared_demo.LOCK:
         run = RUNS.get(STATE["latest_run"] or "")
         if run and STATE["latest_day"] == date.today() and STATE["latest_mode"] == load_settings().mode:
-            return run.to_dict()
+            out = run.to_dict()
+            if out["metrics"]["resolved"]:  # a review that failed (for example on auth) is retried, not shared
+                return out
         return _create_run(RunRequest(budget=None, top_k=None))
 
 

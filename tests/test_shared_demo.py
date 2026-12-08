@@ -66,3 +66,17 @@ def test_guards_are_off_without_shared_demo(monkeypatch):
     guard.note_balance(SimpleNamespace(credits_remaining=1))
     assert guard.settings(Settings(mode="live")).mode == "live"
     assert guard.check_paid() is None and guard.check_question() is None
+
+
+def test_a_failed_review_is_not_shared(shared, monkeypatch):
+    client, _ = shared
+    first = client.post("/api/runs", json={}).json()
+    run = server.RUNS[first["run_id"]]
+    real = run.to_dict
+
+    def failed():
+        out = real()
+        out["metrics"]["resolved"] = 0
+        return out
+    monkeypatch.setattr(run, "to_dict", failed)
+    assert client.post("/api/runs", json={}).json()["run_id"] != first["run_id"]
