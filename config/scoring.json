@@ -1,5 +1,5 @@
 {
-  "_note": "Weights for the 'why now' score. Code ranks accounts with these; Claude never ranks. Later, ZoomInfo's own decision models would replace this step.",
+  "_note": "Weights for the 'why now' score. Code ranks accounts with these; the AI model never ranks. Later, ZoomInfo's own decision models would replace this step.",
   "intent": {
     "high": {
       "min_score": 80,

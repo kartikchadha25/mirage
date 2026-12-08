@@ -364,13 +364,13 @@ class Assistant:
                     output_config={"effort": "medium"}, system=system, tools=TOOLS, messages=self.messages)
             except (a.APIStatusError, a.APIConnectionError) as e:
                 self.messages = []  # start the Claude conversation over rather than resend a broken one
-                turn["note"] = f"Claude unavailable ({type(e).__name__}); answered in scripted mode."
+                turn["note"] = f"AI model unavailable ({type(e).__name__}); answered in scripted mode."
                 turn["mode"] = "scripted"
                 self._scripted(turn)
                 return
             self.messages.append({"role": "assistant", "content": resp.content})
             if resp.stop_reason == "refusal":
-                turn["answer"] = "Claude declined to answer this one."
+                turn["answer"] = "The AI model declined to answer this one."
                 return
             if resp.stop_reason != "tool_use":
                 turn["answer"] = "".join(b.text for b in resp.content if b.type == "text").strip()

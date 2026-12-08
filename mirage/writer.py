@@ -173,22 +173,22 @@ class ClaudeWriter:
                 messages=[{"role": "user", "content": json.dumps(payload, indent=1)}],
             )
         except self._anthropic.AuthenticationError:
-            return self._fallback(seller, r, evidence, people, seat_of, "Claude key rejected")
+            return self._fallback(seller, r, evidence, people, seat_of, "AI key rejected")
         except self._anthropic.RateLimitError:
-            return self._fallback(seller, r, evidence, people, seat_of, "Claude rate-limited")
+            return self._fallback(seller, r, evidence, people, seat_of, "AI model rate-limited")
         except self._anthropic.APIStatusError as e:
-            return self._fallback(seller, r, evidence, people, seat_of, f"Claude API error {e.status_code}")
+            return self._fallback(seller, r, evidence, people, seat_of, f"AI model API error {e.status_code}")
         except self._anthropic.APIConnectionError:
-            return self._fallback(seller, r, evidence, people, seat_of, "Claude unreachable")
+            return self._fallback(seller, r, evidence, people, seat_of, "AI model unreachable")
         if resp.stop_reason == "refusal":
-            return self._fallback(seller, r, evidence, people, seat_of, "Claude declined")
+            return self._fallback(seller, r, evidence, people, seat_of, "AI model declined")
         if resp.stop_reason == "max_tokens":
-            return self._fallback(seller, r, evidence, people, seat_of, "Claude output cut off")
+            return self._fallback(seller, r, evidence, people, seat_of, "AI model output cut off")
         text = next((b.text for b in resp.content if b.type == "text"), "")
         try:
             raw = json.loads(text)
         except json.JSONDecodeError:
-            return self._fallback(seller, r, evidence, people, seat_of, "Claude returned invalid JSON")
+            return self._fallback(seller, r, evidence, people, seat_of, "AI model returned invalid JSON")
         return validate(raw, evidence, people, self.name)
 
     def _fallback(self, seller, r, evidence, people, seat_of, why: str) -> Dict:
