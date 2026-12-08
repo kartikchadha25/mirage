@@ -1,6 +1,6 @@
 # Mirage
 
-**Live demo:** https://mirage-0a41.onrender.com (shared link on live ZoomInfo data with daily caps; see [Shared demo link](#shared-demo-link). On the free plan, the first visit after 15 idle minutes takes about a minute to load.)
+**Live demo:** https://mirage-0a41.onrender.com (shared link on live ZoomInfo data with daily caps; see [Shared demo link](#shared-demo-link). The first visit of a new day shows that day's review being prepared for about a minute.)
 
 Mirage is a sales workspace for an enterprise account executive (AE), built as an in-house tool on ZoomInfo's API. The story: **Meridian Supply** (a made-up startup) sells supply chain automation to large enterprises such as Kimberly-Clark, Nike, Fanatics and Walmart. Each AE reviews their own book of 12 named accounts, within a per-run credit budget that the VP Sales and RevOps set. The AE covers EMEA and North America. After a (simulated) sign-in, a sidebar leads through the day:
 
@@ -27,7 +27,7 @@ The screen is black and white, with one accent: **red means ZoomInfo**. Solid re
 - `docs/live-evidence.md`: measured results from the live API and MCP, with each sample size;
 - `docs/friction-log.md`: 57 dated entries from building on ZoomInfo.
 
-> **Status, 6 December 2026.** The app runs in two modes. **Live** calls ZoomInfo's REST API with the account's own client credentials: company search, contact search, Scoops, contact recommendations and (after approval) contact enrichment. A full review is 44 calls, all free until a paid enrich is approved. **Stand-in** uses made-up people and events on `.example` domains, for tests and for the demo cases the live free plan can't show (intent is not in the free plan; a champion moving between two accounts in the book). Measured results from the live calls are in `docs/live-evidence.md`.
+> **Status, 6 December 2026.** The app runs in two modes. **Live** calls ZoomInfo's REST API with the account's own client credentials: company search, contact search, Scoops, contact recommendations and (after approval) contact enrichment. A full review is about 45 calls, all free except the budgeted enrichments. **Stand-in** uses made-up people and events on `.example` domains, for tests and for the demo cases the live free plan can't show (intent is not in the free plan; a champion moving between two accounts in the book). Measured results from the live calls are in `docs/live-evidence.md`.
 
 ## What's real, simulated, manual or unfinished
 
@@ -198,7 +198,7 @@ These scores check the **logic** against labels written from the scenario design
 2. Done: token flow, company search, `User-Agent` and response shape confirmed.
 3. Done: contact search, Scoops (with topic filters), recommendations and lookups fixed from real responses. Intent is not in the free plan. Company-signal enrichment ran live (it returned the same rows as Scoops search).
 4. Done in `docs/friction-log.md` (entries 11-55) and `docs/live-evidence.md`: cost, coverage, freshness, email domains, accuracy bands, mid-market coverage by segment, job changes, Scoop relevance with and without topic filters, account matching, response size, the MCP server and ZoomInfo's AI research tools. The evidence comes from 118 enriched people, about 600 free calls and 5 AI research briefs (131 data credits, 65 AI credits). Reproduce with `evals/live_free_checks.py` (free), and `evals/live_evidence.py`, `evals/live_evidence_round2.py` and `evals/live_evidence_round3.py` (all three spend credits).
-5. Label the 12 companies in `data/live/accounts.csv` and run the evals on them. Record the demo video in live mode, with contact details masked.
+5. Done 2026-12-07: the demo video was recorded in live mode, with contact details masked. Still open: label the 12 companies in `data/live/accounts.csv` and run the evals on them.
 
 ## Layout
 
