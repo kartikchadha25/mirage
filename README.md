@@ -1,5 +1,7 @@
 # Mirage
 
+**Live demo:** https://mirage-0a41.onrender.com (shared link on live ZoomInfo data with daily caps; see [Shared demo link](#shared-demo-link). On the free plan, the first visit after 15 idle minutes takes about a minute to load.)
+
 Mirage is a sales workspace for an enterprise account executive (AE), built as an in-house tool on ZoomInfo's API. The story: **Meridian Supply** (a made-up startup) sells supply chain automation to large enterprises such as Kimberly-Clark, Nike, Fanatics and Walmart. Each AE reviews their own book of 12 named accounts, within a per-run credit budget that the VP Sales and RevOps set. The AE covers EMEA and North America. After a (simulated) sign-in, a sidebar leads through the day:
 
 | Screen | What the AE does there | ZoomInfo calls |

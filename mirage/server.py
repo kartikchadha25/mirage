@@ -123,16 +123,8 @@ def config():
             "budget": s.run_credit_budget, "top_k": seller.get("top_k_accounts", 3), "seller": seller["company"],
             "gated_tools": s.standin_gated_tools if s.mode == "standin" else [],
             "assistant": "claude" if s.claude_enabled else "scripted", "examples": EXAMPLES,
-            "shared_demo": GUARD.status(), "key_check": _key_check(s)}
+            "shared_demo": GUARD.status()}
 
-
-def _key_check(s):
-    """Temporary: lengths and short hashes of the ZoomInfo keys, to compare host and local values without showing them."""
-    import hashlib
-    h = lambda v: hashlib.sha256(v.encode()).hexdigest()[:6]
-    return {"id_len": len(s.zoominfo_client_id), "id_hash": h(s.zoominfo_client_id),
-            "secret_len": len(s.zoominfo_client_secret), "secret_hash": h(s.zoominfo_client_secret),
-            "token_url": s.zoominfo_token_url}
 
 
 @app.post("/api/runs")
