@@ -14,19 +14,19 @@ ZoomInfo's data held up better than I expected:
 - free search predicted which people have an email 118 of 118 times;
 - the topic-filtered Scoops surfaced exactly the events this seller needs.
 
-The seven recommendations, ranked by their impact on the account executive and the VP Sales. The sequencing section orders them by cost to build, which is why R5, the cheapest, comes first.
+The seven recommendations, ranked by their impact on the account executive and the VP Sales. The sequencing section orders them by cost to build, which is why R5, the cheapest, comes first. Times in the last column are from the demo video (12:49), where each gap is shown with a dashed red R1–R7 tag.
 
-| # | Change | Surface | Who it helps | Where you see it in the demo | Confidence |
+| # | Change | Surface | Who it helps | Where it shows up in the video | Confidence |
 |---|---|---|---|---|---|
-| R1 | Research briefs that cite ZoomInfo's own records and state their as-of date | MCP, data | Account executive, VP Sales | Step 3: Mirage builds "why now" from Scoops it can cite and leaves the research tool unused | High on the pattern (5 of 5); small sample |
-| R2 | Signals filtered to what the seller sells, by default | MCP, API, data | Account executive | Step 3: the topic filter that took relevance from 12% to 76% | High |
-| R3 | Cost an agent and a RevOps leader can see before and after each call | API, MCP, GTM Studio | VP Sales and RevOps, builder | Steps 1 and 5: the budget, the receipt, and the people skipped for having no email | High |
-| R4 | "What changed in my book" as one call | MCP, API, data | Account executive, VP Sales | Step 3: champion moves and new leaders | High on the gap; webhook details from docs |
-| R5 | One contract across API and MCP | API, MCP | Builder, the agent | Everywhere; the friction log | High |
-| R6 | Confidence and contactability per field | Data, API, MCP | Account executive, VP Sales | Step 6: the verification rules that hold a person back | Medium |
-| R7 | Coverage and matching where buying groups differ | Data, MCP | Account executive | Steps 2 and 4: the ambiguous Walmart match and the empty seats at 3PLs | Medium |
+| R1 | Research briefs that cite ZoomInfo's own records and state their as-of date | MCP, data | Account executive, VP Sales | 9:09, account page: the research tool's "no M&A risk" next to the Kenvue Scoop | High on the pattern (5 of 5); small sample |
+| R2 | Signals filtered to what the seller sells, by default | MCP, API, data | Account executive | 7:08, account review: the topic filter that took relevance from 12% to 76% | High |
+| R3 | Cost an agent and a RevOps leader can see before and after each call | API, MCP, GTM Studio | VP Sales and RevOps, builder | 6:17 the credit estimate; 8:09 people held by the budget; 10:46 every call and its cost | High |
+| R4 | "What changed in my book" as one call | MCP, API, data | Account executive, VP Sales | Home and sidebar: job-change alerts tagged R4, not available | High on the gap; webhook details from docs |
+| R5 | One contract across API and MCP | API, MCP | Builder, the agent | 3:31 region filters that overlap; 4:58 the MCP refuses the app's key | High |
+| R6 | Confidence and contactability per field | Data, API, MCP | Account executive, VP Sales | 4:03 the kcc.com email domain; 10:08 feedback with no ticket | Medium |
+| R7 | Coverage and matching where buying groups differ | Data, MCP | Account executive | 2:50 "Nestle" without the accent; 8:38 two records named Walmart | Medium |
 
-The evidence for every claim is in `docs/live-evidence.md` (measurements) and `docs/friction-log.md` (57 dated entries), and the `evals/live_*.py` scripts rerun it.
+The evidence for every claim is in `docs/live-evidence.md` (measurements) and `docs/friction-log.md` (57 dated entries), and the `evals/live_*.py` scripts rerun it. The assumptions behind the recommendations are listed in one place under [Assumptions](#assumptions).
 
 ---
 
@@ -67,6 +67,8 @@ The agent is a fourth consumer. It reads every tool schema on every turn and act
 
 **How to measure.** Claim-level precision against ZoomInfo's own records. Share of claims with a citation. Briefs that a rep forwards or acts on.
 
+**In the demo (9:09).** The account page shows the research tool's December 6 findings next to ZoomInfo's own Scoops for the same account. Mirage builds its "why now" from Scoops it can cite.
+
 **Limits.** Five briefs and one prompt. That shows a pattern; it doesn't give an error rate.
 
 ---
@@ -97,7 +99,7 @@ So the data is there. The defaults don't use it:
 
 **How to measure.** Share of surfaced signals a rep acts on. Scoops read per signal used.
 
-**In the demo.** Mirage now passes the seller's topic IDs, reads topics as well as types, and falls back to the unfiltered feed for companies with no tagged Scoops. Before the change, Procter & Gamble's top signal was an AI molecular-discovery tool; after it, its Intelligent Distribution Center program.
+**In the demo (7:08).** Mirage now passes the seller's topic IDs, reads topics as well as types, and falls back to the unfiltered feed for companies with no tagged Scoops. Before the change, Procter & Gamble's top signal was an AI molecular-discovery tool; after it, its Intelligent Distribution Center program.
 
 ---
 
@@ -121,7 +123,7 @@ So the data is there. The defaults don't use it:
 
 **How to measure.** Credits per accepted action. Share of credits spent on records missing the requested field. Agent-driven consumption per account.
 
-**In the demo.** Step 1 shows Mirage's own cost preview, an upper bound it has to compute itself. Step 5 shows the budget stopping enrichment and people skipped because search says they have no email. The run receipt counts the larger of the estimate and the header change, then confirms the balance with a free call.
+**In the demo.** At 6:17 the review writes a plan with a credit estimate, an upper bound Mirage has to compute itself. At 8:09 the budget holds two Kimberly-Clark people back, and people whose search result says they have no email are never enriched. At 10:46 the activity page lists every call; the receipt counts the larger of the estimate and the header change.
 
 ---
 
@@ -144,7 +146,7 @@ So the data is there. The defaults don't use it:
 
 **How to measure.** Days from a move to an alert. Share of known moves caught.
 
-**In the demo.** Step 3 shows a champion who moved between two accounts in the book (stand-in data, because the live free plan can't show it in one call).
+**In the demo.** Home and the sidebar tag job-change alerts R4, not available: Mirage checks known contacts by name each week instead. The flow for a champion who moved between two accounts in the book runs only on stand-in data, because the live free plan can't show a move in one call. The README walks through it.
 
 ---
 
@@ -157,11 +159,12 @@ So the data is there. The defaults don't use it:
 - MCP `search_contacts` carries about 60 parameters marked deprecated, which every agent loads into context on every turn.
 - The API app's token gets 403 at `/mcp` without naming the missing scope, so Mirage and an assistant run on two identities against one credit pool.
 - Requesting a token revokes the app's previous token, so two workers on one app log each other out.
+- Searches filter on fields they don't return. Contact search filters by country but returns no country, so a person can't be placed in a region. In the video (3:31), 32 of 149 people came back under both the Europe and the North America filters (friction log entry 56 measured 17 of 114).
 - Valid `jobFunction` values were rejected and then accepted on retry: 26 retries in one run.
 - Documentation links on docs.zoominfo.com redirect to docs.gtm.ai pages that return 404.
 
 **What I would change.**
-- **API and MCP:** one schema, generated for both surfaces and versioned together. Remove deprecated parameters from tool schemas. One app identity that works on both. Several live tokens per app. Errors that name the missing scope or plan.
+- **API and MCP:** one schema, generated for both surfaces and versioned together. Return every field a search can filter on. Remove deprecated parameters from tool schemas. One app identity that works on both. Several live tokens per app. Errors that name the missing scope or plan.
 - **Docs:** keep redirects working and publish the OpenAPI file and tool schemas without login.
 
 **Why ZoomInfo should care.** This is the cheapest way to raise agent activation, and every agent built on ZoomInfo benefits.
@@ -169,6 +172,8 @@ So the data is there. The defaults don't use it:
 **Trade-off.** Platform work with no new feature to announce.
 
 **How to measure.** Time to first successful agent call. Tokens in the tool list. Number of schema differences between surfaces.
+
+**In the demo.** At 3:31 Find audiences labels each person with the region filter that found them, because search can't say where they are. At 4:58 the MCP-only features are marked as such, because the MCP refuses the app's API key.
 
 ---
 
@@ -187,7 +192,7 @@ So the data is there. The defaults don't use it:
 
 **How to measure.** Bounce and do-not-call violation rates on agent-sent outreach.
 
-**In the demo.** Step 6 holds people back from drafting when their email domain conflicts or contactability is unknown, and says why.
+**In the demo.** At 4:03 a verified contact's email is at kcc.com, which ZoomInfo doesn't list for Kimberly-Clark, so Mirage accepts the email domains the CRM already knows. At 10:08 the outreach page shows that the feedback tool takes free text and returns no ticket. The verification rules also hold people back from drafting when their email domain conflicts or contactability is unknown, and say why.
 
 **Limits.** Seven or eight people per accuracy band, and Mirage sends no email, so deliverability isn't measured.
 
@@ -205,7 +210,7 @@ So the data is there. The defaults don't use it:
 **What I would change.**
 - **Data and MCP:** buying-group roles by industry, so a 3PL's logistics leader counts as the Champion. Say when a company has no people matching a persona, so an agent can tell an empty company from an empty search. Match scores and accent-insensitive matching on company search, with the parent returned alongside its subsidiaries. Lookalikes that can exclude owned accounts and subsidiaries.
 
-**In the demo.** Step 2 holds Walmart as ambiguous and asks the rep to pick. Step 4 shows empty seats with the reason.
+**In the demo.** At 2:50 a search for "Nestle" without the accent finds only subsidiaries. At 8:38 Walmart matches two records with no score, so Mirage holds it as ambiguous and asks the rep to pick. In the app, empty committee seats show the reason.
 
 ---
 
@@ -233,6 +238,16 @@ The ZoomInfo-level metric I would watch is credits per accepted action across ag
 - **Cache ZoomInfo data locally to save credits.** The terms bar it, and repeat enrichment is already free.
 - **Add outreach and sequencing to the MCP to match Apollo.** The gaps above sit under every agent, including ZoomInfo's own, so they come first.
 
+## Assumptions
+
+- **Plan.** What I saw on a free-tier account holds on paid plans, except where a feature depends on the plan (intent, webhooks, Monitoring). Those findings are marked.
+- **Timing.** The MCP, the REST API and the docs behaved as described on 6–7 December 2026. These surfaces change often.
+- **The seller is made up.** Meridian Supply, Jordan and the CRM files are invented for the case. The 12 target companies and their ZoomInfo records are real.
+- **Builder and buyer behavior.** Builders stop using AI research once they catch a wrong claim (R1), and RevOps leaders cap agent usage when the cost of a call can't be known in advance (R3). Both come from my own reaction while building, and the sizing queries in the sequencing section would test them.
+- **Untested sources.** Webhook limits (R4) come from ZoomInfo's docs and third-party guides, and competitor features from their public docs. I didn't test either.
+- **Samples.** The samples show that each problem exists. They don't give rates across ZoomInfo's customers.
+- **Effort.** The timing in the sequencing table is my judgment from outside ZoomInfo, without knowing its codebase or roadmap.
+
 ## Method and limits
 
 - **Terms:** Scoops are ZoomInfo's curated company events. A 3PL is a third-party logistics company. GTM context is the seller profile (offerings, personas, ideal customer profiles) an admin sets in GTM Studio.
@@ -256,7 +271,7 @@ The ZoomInfo-level metric I would watch is credits per accepted action across ag
 
 ## Appendix: friction-log tags
 
-The friction log was written while building, against an earlier list of 16 candidate improvements. This maps its tags to the recommendations above. The amber "where ZoomInfo fell short" chips in Mirage's UI use R1–R7.
+The friction log was written while building, against an earlier list of 16 candidate improvements. This maps its tags to the recommendations above. The dashed red "where ZoomInfo fell short" tags in Mirage's UI use R1–R7.
 
 | Tag in the friction log | Recommendation |
 |---|---|
