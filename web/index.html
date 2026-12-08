@@ -3,26 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mirage · Meridian Supply</title>
-  <link rel="stylesheet" href="/static/styles.css?v=20261207p">
+  <title>Agent Hub · Meridian Supply</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20261208b">
 </head>
 <body>
   <!-- Sign-in: simulated for the demo, no password and no real account -->
   <section id="signin" class="signin hidden">
     <div class="signin-card">
-      <div class="brandmark"><span class="logo">M</span><div><div class="title">Mirage</div><div class="subtitle">Meridian Supply · sales workspace</div></div></div>
+      <div class="brandmark"><span class="logo zi-logo">A</span><div><div class="title">Agent Hub</div><div class="subtitle">a ZoomInfo concept · Meridian Supply</div></div></div>
       <h1>Sign in</h1>
-      <label class="field">Work email<input id="signin-email" type="text" value="jordan.reyes@meridiansupply.example" autocomplete="off"></label>
+      <label class="field">Work email<input id="signin-email" type="text" value="morgan.ellis@meridiansupply.example" autocomplete="off"></label>
       <button id="signin-btn" class="primary wide">Continue with company SSO</button>
-      <div class="fine">Simulated sign-in for this demo. There is no password and no real account. Mirage is an in-house tool for Meridian Supply, a made-up supply chain automation company.</div>
+      <div class="fine">Simulated sign-in for this demo. There is no password and no real account. Agent Hub is a prototype of a product ZoomInfo could sell to every company that runs GTM agents. Meridian Supply is a made-up supply chain automation company.</div>
       <div id="shared-note" class="fine hidden"></div>
     </div>
   </section>
 
   <div id="app" class="app hidden">
     <aside class="sidebar">
-      <div class="brandmark"><span class="logo">M</span><div><div class="title">Mirage</div><div class="subtitle">Meridian Supply</div></div></div>
-      <nav class="nav">
+      <div class="brandmark hub-only"><span class="logo zi-logo">A</span><div><div class="title">Agent Hub</div><div class="subtitle">Meridian Supply · ZoomInfo</div></div></div>
+      <div class="brandmark mirage-only"><span class="logo">M</span><div><div class="title">Mirage</div><div class="subtitle">Meridian Supply · account review agent</div></div></div>
+      <nav class="nav hub-only">
+        <a href="#/hub" data-view="hub-overview">Overview</a>
+        <a href="#/hub/decisions" data-view="hub-decisions">Decisions</a>
+        <a href="#/hub/agents" data-view="hub-agents">Agents and policies</a>
+        <a href="#/hub/truth" data-view="hub-truth">Truth network</a>
+        <a href="#/hub/exchange" data-view="hub-exchange">Buyer exchange</a>
+        <a href="#/hub/billing" data-view="hub-billing">Usage and billing</a>
+      </nav>
+      <div class="nav-section hub-only">Agents</div>
+      <nav class="nav hub-only">
+        <a href="#/home" data-view="to-mirage">Account review agent <span class="zi-tag">Mirage</span></a>
+      </nav>
+      <nav class="nav mirage-only">
+        <a href="#/hub" data-view="to-hub" class="back-hub">← Agent Hub</a>
         <a href="#/home" data-view="home">Home</a>
         <a href="#/find" data-view="find">Find audiences <span class="zi-tag">ZoomInfo</span></a>
         <a href="#/accounts" data-view="accounts">Account review</a>
@@ -30,9 +44,13 @@
         <a href="#/activity" data-view="activity">ZoomInfo activity</a>
         <a href="#/settings" data-view="settings">Settings</a>
       </nav>
-      <div class="nav-section">ZoomInfo features</div>
-      <div id="feature-list" class="features"></div>
-      <div class="me">
+      <div class="nav-section mirage-only">ZoomInfo features</div>
+      <div id="feature-list" class="features mirage-only"></div>
+      <div class="me hub-only">
+        <div class="avatar">ME</div>
+        <div><div class="me-name">Morgan E.</div><div class="me-role">VP Revenue Operations</div></div>
+      </div>
+      <div class="me mirage-only">
         <div class="avatar">JR</div>
         <div><div class="me-name">Jordan R.</div><div class="me-role">Enterprise AE · EMEA + North America</div></div>
       </div>
@@ -49,7 +67,12 @@
         </div>
       </header>
 
-      <div class="legend layer-only">
+      <div class="legend layer-only hub-only">
+        <span class="chip zi">ZoomInfo</span><span class="legend-txt">came from a ZoomInfo call</span>
+        <span class="chip sim">Simulated</span><span class="legend-txt">needs ZoomInfo's side; made-up or derived values</span>
+        <span class="chip bet">Bet</span><span class="legend-txt">the bet in zoominfo-improvements.md this screen shows</span>
+      </div>
+      <div class="legend layer-only mirage-only">
         <span class="chip zi">ZoomInfo</span><span class="legend-txt">came from a ZoomInfo call</span>
         <span class="chip gap has-pop" tabindex="0">R1–R7
           <span class="pop" role="tooltip"><b>Recommendations in zoominfo-improvements.md</b>
@@ -63,6 +86,7 @@
           </span></span><span class="legend-txt">where ZoomInfo fell short, tagged to a recommendation in zoominfo-improvements.md</span>
       </div>
 
+      <section id="view-hub" class="view"></section>
       <section id="view-home" class="view"></section>
       <section id="view-find" class="view"></section>
       <section id="view-account" class="view"></section>
@@ -110,7 +134,8 @@
     </div>
   </div>
 
-  <script src="/static/app.js?v=20261207p"></script>
-  <script src="/static/views.js?v=20261207p"></script>
+  <script src="/static/app.js?v=20261208b"></script>
+  <script src="/static/hub.js?v=20261208c"></script>
+  <script src="/static/views.js?v=20261208b"></script>
 </body>
 </html>

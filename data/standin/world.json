@@ -493,6 +493,66 @@
    "phone": "+1-555-0450",
    "last_verified": "2026-10-20",
    "opt_out": null
+  },
+  {
+   "id": "zi-p-460",
+   "first_name": "Marta",
+   "last_name": "Lindqvist",
+   "title": "VP, Supply Chain",
+   "department": "Supply Chain",
+   "level": "VP",
+   "company_id": "zi-c-320",
+   "country": "United States",
+   "start_date": "2022-02-14",
+   "email": "marta.lindqvist@summitapparel.example",
+   "phone": "+1-555-0460",
+   "last_verified": "2026-11-20",
+   "opt_out": false
+  },
+  {
+   "id": "zi-p-461",
+   "first_name": "Gavin",
+   "last_name": "Pryce",
+   "title": "Director, Distribution",
+   "department": "Supply Chain",
+   "level": "Director",
+   "company_id": "zi-c-320",
+   "country": "United States",
+   "start_date": "2019-08-01",
+   "email": "gavin.pryce@oldsummit-mail.example",
+   "phone": "+1-555-0461",
+   "last_verified": "2025-03-02",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-462",
+   "first_name": "Rosa",
+   "last_name": "Ferraro",
+   "title": "VP, Operations",
+   "department": "Operations",
+   "level": "VP",
+   "company_id": "zi-c-321",
+   "country": "Italy",
+   "start_date": "2021-05-10",
+   "email": "rosa.ferraro@northgate3pl.example",
+   "phone": "+39-555-0462",
+   "last_verified": "2026-10-30",
+   "opt_out": null
+  },
+  {
+   "id": "zi-p-463",
+   "first_name": "Wim",
+   "last_name": "de Graaf",
+   "title": "Director, Warehouse Operations",
+   "department": "Supply Chain",
+   "level": "Director",
+   "company_id": "zi-c-321",
+   "country": "Netherlands",
+   "start_date": "2023-01-09",
+   "email": "wim.degraaf@northgate3pl.example",
+   "phone": "+31-555-0463",
+   "last_verified": "2026-11-25",
+   "opt_out": true
   }
  ],
  "intent": [
@@ -682,6 +742,7 @@
   "zi-p-433": "DELIVERED",
   "zi-p-440": "REPLIED",
   "zi-p-442": "DELIVERED",
-  "zi-p-443": "DELIVERED"
+  "zi-p-443": "DELIVERED",
+  "zi-p-460": "REPLIED"
  }
 }

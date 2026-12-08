@@ -279,3 +279,28 @@ Each brief got the same request: a supply chain automation seller preparing a Mo
 
 They aren't reachable from the MCP. When fetched on 2026-12-06, the docs.zoominfo.com links redirected to docs.gtm.ai pages that returned 404. For Mirage's workflow this covers "a champion I already paid for moved". It doesn't cover "a new supply chain leader joined my account", which needs search.
 
+
+## One decision call compared with today's tools (Agent Hub, 8 December)
+
+The Agent Hub's decision service builds each answer from the same free calls an agent makes today (company match, Scoops, new leaders, recommended contacts, committee search), then returns one object. Measured live on 2026-12-08, free calls only:
+
+| Company (domain given) | Calls | Rows returned | Raw response size | Decision size | Verdict |
+|---|---|---|---|---|---|
+| Kimberly-Clark | 9 | 211 | 150 KB (about 38,000 tokens) | 3.5 KB | Act now, high confidence |
+| Reckitt | 8 | 187 | 131 KB | 2.9 KB | Watch (one kind of signal: three Scoops) |
+| Nike | 8 | 212 | 149 KB | 2.6 KB | Watch |
+
+By name alone, "Kimberly-Clark" matched more than one record and the decision stopped at "Pick a company first" with no credits spent. With the domain it resolved.
+
+The recorded demo run later the same day gave: Kimberly-Clark with its domain, 9 calls, 211 rows, 150 KB raw, a 3.2 KB decision, act now with high confidence. Walmart with no domain (as in the CRM): 2 calls, then "Pick a company first" with two Bentonville records (2,100,000 and 513 employees). After picking the larger one by company ID: 10 calls, 257 rows, 171 KB raw, a 3.4 KB decision, act now with high confidence.
+
+## The prospecting agent under policies (Agent Hub, 8 December)
+
+The prospecting agent searched supply chain and operations VPs and directors at Kimberly-Clark (a named account), Reckitt and Henkel, in North America and EMEA, with a daily budget of 4 credits. Live, n = 12 people:
+
+- 4 Kimberly-Clark people: held by the named-account policy and routed to the account owner.
+- 4 Reckitt people verified (4 credits). 3 passed every policy. 1 was blocked because enrichment conflicted with the company record, and the conflict became a correction.
+- 4 Henkel people: held when the 4-credit budget was spent.
+- 13 ZoomInfo calls. The balance went from 968 to 964.
+
+In the recorded demo run, the account review agent ran first in the same hub, so the collision rule also fired: the prospecting agent's email to a Kimberly-Clark champion was blocked because the account review agent had emailed that person the same morning. The other results matched (3 Kimberly-Clark people held, 1 Reckitt email blocked after a conflict, 4 Henkel verifications held by the budget). Across all three agents: 31 proposed actions, 18 allowed, 11 held, 2 blocked, 13 credits.

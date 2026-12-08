@@ -18,6 +18,7 @@ from .assistant import EXAMPLES, Assistant
 from .book import load_book
 from .config import DATA_DIR, ROOT, load_json, load_settings as _load_settings
 from .engine import Run
+from .hub.hub import Hub
 from .workspace import Workspace
 from .writer import make_writer
 from .zoominfo import ZoomInfoError, make_client
@@ -33,7 +34,7 @@ app = FastAPI(title="Mirage")
 RUNS: Dict[str, Run] = {}
 WEB = ROOT / "web"
 STATE: Dict = {"client": None, "client_mode": None, "workspace": None, "latest_run": None, "latest_day": None,
-                 "latest_mode": None, "review_status": "idle"}
+                 "latest_mode": None, "review_status": "idle", "hub": None}
 
 
 def _client(s):
@@ -152,6 +153,11 @@ def _shared_review() -> Dict:
             STATE["review_status"] = "failed"
             raise
         STATE["review_status"] = "ready" if out["metrics"]["resolved"] else "failed"
+        if out["metrics"]["resolved"]:
+            try:
+                _run_hub(RUNS[STATE["latest_run"]])
+            except Exception as e:  # the review still stands; the hub shows the error
+                STATE["hub_error"] = f"{type(e).__name__}: {e}"
         return out
 
 
@@ -321,6 +327,124 @@ def close_loop(run_id: str):
     out = run.to_dict()
     out["last_sent"] = sent["sent"]
     return out
+
+
+# Agent Hub -----------------------------------------------------------------------
+
+class HubDecideRequest(BaseModel):
+    name: str
+    domain: str = ""
+    company_id: str = ""
+
+
+class HubPolicyRequest(BaseModel):
+    policy_id: str
+    enabled: Optional[bool] = None
+    window_days: Optional[int] = None
+
+
+class HubAcceptRequest(BaseModel):
+    request_id: str
+
+
+def _hub() -> Hub:
+    s = load_settings()
+    h = STATE["hub"]
+    if h is None or h.mode != s.mode or getattr(h, "day", None) != date.today():
+        try:
+            client = _client(s)
+        except ZoomInfoError as e:
+            raise HTTPException(400, str(e))
+        folder = DATA_DIR / ("live" if s.mode == "live" else "standin")
+        privacy.SHORT_NAMES = s.mode == "live"
+        accounts, _ = load_book(folder)
+        as_of = date.fromisoformat(client.world["as_of"]) if hasattr(client, "world") else date.today()
+        h = Hub(client, s.mode, load_json("seller.json"), load_json("seats.json"), load_json("scoring.json"),
+                as_of, accounts)
+        h.day = date.today()
+        STATE["hub"] = h
+    return h
+
+
+def _run_hub(run: Run) -> Hub:
+    h = _hub()
+    h.run_agents(run)
+    GUARD.note_balance(h.client)
+    return h
+
+
+def _hub_view() -> Dict:
+    out = _hub().to_dict()
+    out["review_status"] = STATE["review_status"]
+    out["error"] = STATE.get("hub_error")
+    return out
+
+
+@app.get("/api/hub")
+def hub_state():
+    _ensure_today()
+    return _hub_view()
+
+
+@app.post("/api/hub/run")
+def hub_run():
+    """Runs every agent once. The shared link runs them with the daily review instead."""
+    if shared_demo.enabled():
+        if not _hub().ran:
+            _shared_review()
+            run = RUNS.get(STATE["latest_run"] or "")
+            if run is not None and not _hub().ran:  # today's review already existed
+                _run_hub(run)
+        return _hub_view()
+    run = RUNS.get(STATE["latest_run"] or "")
+    if run is None or STATE["latest_mode"] != load_settings().mode:
+        _create_run(RunRequest())
+        run = RUNS[STATE["latest_run"]]
+    try:
+        _run_hub(run)
+    except ZoomInfoError as e:
+        raise HTTPException(400, str(e))
+    return _hub_view()
+
+
+@app.post("/api/hub/decide")
+def hub_decide(req: HubDecideRequest):
+    name = (req.name or "").strip()[:80]
+    if not name:
+        raise HTTPException(400, "Enter a company name or domain")
+    blocked = GUARD.check_question()
+    if blocked:
+        raise HTTPException(429, blocked)
+    try:
+        _hub().decide(name, (req.domain or "").strip()[:80], (req.company_id or "").strip()[:40])
+    except ZoomInfoError as e:
+        raise HTTPException(400, str(e))
+    return _hub_view()
+
+
+@app.post("/api/hub/policy")
+def hub_policy(req: HubPolicyRequest):
+    res = _hub().set_policy(req.policy_id, req.enabled, req.window_days)
+    if not res["ok"]:
+        raise HTTPException(400, res["error"])
+    return _hub_view()
+
+
+@app.post("/api/hub/send")
+def hub_send():
+    h = _hub()
+    if not h.ran:
+        raise HTTPException(400, "Run the agents first")
+    h.send()
+    return _hub_view()
+
+
+@app.post("/api/hub/exchange/accept")
+def hub_accept(req: HubAcceptRequest):
+    res = _hub().accept(req.request_id)
+    if not res["ok"]:
+        raise HTTPException(400, res["error"])
+    return _hub_view()
 
 
 app.mount("/static", StaticFiles(directory=str(WEB)), name="static")

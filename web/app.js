@@ -14,7 +14,7 @@ const gapChip = (g) => `<span class="chip gap">${esc(g.item)} ${esc(g.text)}</sp
 // Any POST to the review or Find audiences reaches ZoomInfo: the header's red dot pulses while it's in flight.
 let ZI_INFLIGHT = 0;
 async function api(path, body) {
-  const zi = body !== undefined && /^\/api\/(runs|find)/.test(path);
+  const zi = body !== undefined && /^\/api\/(runs|find|hub\/(run|decide))/.test(path);
   if (zi) { ZI_INFLIGHT++; document.body.classList.add("zi-calling"); setZiText(); }
   try {
     const res = await fetch(path, body === undefined ? {} : {

@@ -1,0 +1,81 @@
+{
+  "_note": "Meridian Supply's GTM agents as they would be registered in the Agent Hub. Owners and platforms are made up.",
+  "agents": [
+    {
+      "agent_id": "review",
+      "name": "Account review agent",
+      "app": "Mirage",
+      "owner": "Jordan R., Enterprise AE",
+      "platform": "In-house, ZoomInfo REST API",
+      "purpose": "Weekly review of the AE's 12 named accounts",
+      "scopes": [
+        "search",
+        "enrich",
+        "email"
+      ],
+      "daily_credit_budget": 9,
+      "owns_named_accounts": true
+    },
+    {
+      "agent_id": "prospecting",
+      "name": "Prospecting agent",
+      "app": "EMEA campaign",
+      "owner": "SDR team",
+      "platform": "Agent platform over ZoomInfo MCP",
+      "purpose": "Find and email supply chain and operations leaders at large consumer goods companies for the Q1 campaign",
+      "scopes": [
+        "search",
+        "enrich",
+        "email"
+      ],
+      "daily_credit_budget": 4,
+      "owns_named_accounts": false,
+      "targets": {
+        "standin": [
+          {
+            "name": "Kimberly-Clark",
+            "domain": "kimberly-clark.example",
+            "named_account": true
+          },
+          {
+            "name": "Summit Apparel",
+            "domain": "summitapparel.example"
+          },
+          {
+            "name": "Northgate 3PL",
+            "domain": "northgate3pl.example"
+          }
+        ],
+        "live": [
+          {
+            "name": "Kimberly-Clark",
+            "domain": "kimberly-clark.com",
+            "named_account": true
+          },
+          {
+            "name": "Reckitt",
+            "domain": "reckitt.com"
+          },
+          {
+            "name": "Henkel",
+            "domain": "henkel.com"
+          }
+        ]
+      },
+      "per_company": 4
+    },
+    {
+      "agent_id": "exchange",
+      "name": "Exchange responder",
+      "app": "Buyer exchange",
+      "owner": "Sales operations",
+      "platform": "ZoomInfo Agent Hub",
+      "purpose": "Answer buyer requests posted to the exchange",
+      "scopes": [
+        "respond"
+      ],
+      "daily_credit_budget": 0,
+      "owns_named_accounts": false
+    }
+  ]
+}

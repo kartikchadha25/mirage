@@ -88,6 +88,7 @@ class RestClient(ZoomInfoClient):
         self._last_call = 0.0
         self.credits_remaining: Optional[float] = None  # from the x-usage-credit-remaining header
         self.flaky_retries = 0  # 400s on valid filter values that passed on retry
+        self.bytes_received = 0  # raw response size, to compare with what a decision returns
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": USER_AGENT, "Accept": JSONAPI})
 
@@ -141,6 +142,7 @@ class RestClient(ZoomInfoClient):
                 time.sleep(0.6 + attempt)
                 continue
             break
+        self.bytes_received += len(getattr(resp, "content", b"") or b"")
         remaining = resp.headers.get("x-usage-credit-remaining")
         if remaining is not None:
             try:

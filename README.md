@@ -1,57 +1,61 @@
-# Mirage
+# Agent Hub and Mirage
 
-**Live demo:** https://mirage-0a41.onrender.com (shared link on live ZoomInfo data with daily caps; see [Shared demo link](#shared-demo-link). The first visit of a new day shows that day's review being prepared for about a minute.)
+**Live demo:** https://mirage-0a41.onrender.com (shared link on live ZoomInfo data with daily caps; see [Shared demo link](#shared-demo-link). The first visit of a new day shows that day's run being prepared for about a minute.)
 
-Mirage is a sales workspace for an enterprise account executive (AE), built as an in-house tool on ZoomInfo's API. The story: **Meridian Supply** (a made-up startup) sells supply chain automation to large enterprises such as Kimberly-Clark, Nike, Fanatics and Walmart. Each AE reviews their own book of 12 named accounts, within a per-run credit budget that the VP Sales and RevOps set. The AE covers EMEA and North America. After a (simulated) sign-in, a sidebar leads through the day:
+**Agent Hub** is a prototype of a product ZoomInfo could sell to every company that runs GTM agents. A customer's revenue operations leader uses it to run all of the company's agents through ZoomInfo. It shows four bets, which `zoominfo-improvements.md` argues for:
 
-| Screen | What the AE does there | ZoomInfo calls |
-|---|---|---|
-| **Home** | Sees the book, what changed this week, drafts waiting and the real credit balance | none of its own |
-| **Find audiences** (powered by ZoomInfo) | Searches supply chain, operations, procurement or IT leaders by region (EMEA, North America, APAC) and seniority at book accounts or any company; verifies a person for 1 credit; saves an audience | company and contact search (free); contact enrich (paid, one click = one credit) |
-| **Account review** | The Monday review: ranked accounts, buying committees, drafts, the assistant | the full review (about 45 calls) |
-| **Account page** | One account in full, plus ZoomInfo's AI research next to ZoomInfo's own Scoops (R1) | from the review |
-| **Outreach** | Approves and sends drafts (simulated), sees outcomes, correction records for ZoomInfo, and CRM last-touch history | none |
-| **ZoomInfo activity** | Every ZoomInfo call in the session, free and paid, with the real balance | none |
-| **Settings** | Seller profile, Scoop topics, territory, data sources | none |
+1. **Decisions:** one call answers "should we act on this account, with whom, and why", from live ZoomInfo data.
+2. **Control plane:** each agent has an identity, scopes and a daily budget, and every action it proposes is checked against the customer's policies.
+3. **Truth network:** what agents learn on every send (a bounce, a conflict, a reply) goes back to the ZoomInfo record.
+4. **Buyer exchange:** buyers' agents post needs anonymously, and the seller's agent answers inside the exchange.
 
-The AE uses the review in two ways:
+The example customer is **Meridian Supply**, a made-up company that sells supply chain automation to large enterprises. Its revenue operations leader, Morgan, runs three agents:
 
-- **Embedded AI.** The review runs on its own. It ranks the accounts worth a move this week, maps each buying committee, verifies people before any draft is written, and holds anything it can't verify, with the reason.
-- **Conversational AI.** A chat panel on the right answers questions such as "Who runs warehouse automation at Kimberly-Clark in Europe?" It calls ZoomInfo, shows every call and its cost, and asks the AE before spending credits.
+| Agent | Owner | What it does | ZoomInfo calls |
+|---|---|---|---|
+| **Account review agent (Mirage)** | Jordan, an enterprise account executive | The Monday review of Jordan's 12 named accounts: ranks them, fills buying committees, verifies people, drafts outreach | about 45 per review, live |
+| **Prospecting agent** | The SDR team | Finds supply chain and operations leaders at large consumer goods companies and emails them | company and contact search (free), up to 4 verifications a day, live |
+| **Exchange responder** | Sales operations | Answers buyer requests posted to the exchange | none (simulated requests) |
 
-The screen is black and white, with one accent: **red means ZoomInfo**. Solid red marks data that came from a ZoomInfo call, and the header's red dot pulses while a call is in flight. A dashed red outline marks where ZoomInfo fell short, tagged with the matching recommendation (R1–R7) in `zoominfo-improvements.md`. The sidebar lists ZoomInfo capabilities as used live, not in plan, MCP-only or not used. The **ZoomInfo layer** toggle hides or shows the gap markers.
+**Mirage** is the account review agent, built first. It is a full workspace of its own for Jordan, reachable from the hub's sidebar.
+
+The screen is black and white, with one accent: **red means ZoomInfo**. Solid red marks data from a ZoomInfo call. A dashed grey "Simulated" tag marks parts that need ZoomInfo's side and use made-up or derived values. In Mirage, a dashed red outline marks where ZoomInfo fell short, tagged R1–R7. The **ZoomInfo layer** toggle hides or shows the tags.
 
 **What's in this repo for the case:**
 - the app (`mirage/`, `web/`), with tests and evals;
-- `zoominfo-improvements.md`: what I would change in ZoomInfo's MCP, APIs, data and product surfaces (R1–R7);
+- `zoominfo-improvements.md`: the four bets for ZoomInfo, with the near-term fixes (R1–R7) each one needs;
 - `docs/live-evidence.md`: measured results from the live API and MCP, with each sample size;
-- `docs/friction-log.md`: 57 dated entries from building on ZoomInfo.
+- `docs/friction-log.md`: 58 dated entries from building on ZoomInfo.
 
-> **Status, 6 December 2026.** The app runs in two modes. **Live** calls ZoomInfo's REST API with the account's own client credentials: company search, contact search, Scoops, contact recommendations and (after approval) contact enrichment. A full review is about 45 calls, all free except the budgeted enrichments. **Stand-in** uses made-up people and events on `.example` domains, for tests and for the demo cases the live free plan can't show (intent is not in the free plan; a champion moving between two accounts in the book). Measured results from the live calls are in `docs/live-evidence.md`.
+## Screens
+
+| Screen | What Morgan sees | Real or simulated |
+|---|---|---|
+| **Overview** | The three agents, actions allowed, held and blocked today, credits spent, records sent back | Real counts from the run |
+| **Decisions** (bet 1) | Ask about any company. One decision object with a verdict, the reasons (each tied to a ZoomInfo record and date), the buying committee and the next action. Beside it: the calls, rows and bytes it replaced, and the tool an agent would call | **Real**, live ZoomInfo calls (free ones only) |
+| **Agents and policies** (bet 2) | Each agent's owner, platform, scopes and budget; the policies, which can be turned off; the audit log of every action and the rule that decided it | **Real.** The policies are enforced in code (`mirage/hub/policy.py`) and covered by tests |
+| **Truth network** (bet 3) | Every correction and confirmation from the agents, with the record and the payload ZoomInfo would receive | The corrections are **real**. Other customers agreeing, the record update and credits back are **simulated** |
+| **Buyer exchange** (bet 4) | Anonymous buyer requests, the match, the responder's answer, and the buyer accepting | **Simulated.** The buyers are made up |
+| **Usage and billing** | Spend per agent, and the same day priced on outcomes (refunds for records that proved wrong, credits for fixes, a price per decision) | Credits are **real**; outcome prices are **examples** |
 
 ## What's real, simulated, manual or unfinished
 
 | Part | Status |
 |---|---|
-| Engine: plan, resolve, detect, committee, enrich, decide, close the loop | **Real.** Runs end to end. |
-| Credit ledger, budget enforcement, run details | **Real.** |
-| Verification rules and gating (no draft unless Verified; no cold email to a European contact with unknown consent) | **Real.** Covered by tests. |
-| Scoring and ranking (in code, not by the LLM) | **Real.** Weights are in `config/scoring.json`. |
-| "What ZoomInfo provided" and "where it fell short" per account | **Real.** Computed in code from what happened in the run (`Run._annotate`). |
-| Assistant | **Real** with an AI model key: the model uses ZoomInfo as tools. Without a key it answers a few question shapes from code, labeled "Scripted". |
-| "Why now" text and drafts | **Real** with an AI model key. Without one, a template writer is used and labeled. |
-| ZoomInfo data | **Live or stand-in**, set by `ZOOMINFO_MODE`. Live reads ZoomInfo's API. Stand-in uses sample data in `data/standin/world.json`, which is not ZoomInfo data. |
-| Live ZoomInfo REST client (`mirage/zoominfo/rest.py`) | **Real.** Checked against a live free-tier account on 2026-12-06: token, company search, contact search, Scoops search and contact recommendations. Intent returns "not in plan" on the free tier. Contact enrich, company enrich and Scoops enrich ran live on 2026-12-06: 118 people and 11 companies, 130 credits through the API. Scoops are filtered to the seller's ZoomInfo Scoop topics (`scoop_topic_ids` in `config/seller.json`), with the unfiltered feed as a fallback. Measured results are in `docs/live-evidence.md`. |
-| CRM | **Simulated.** CSV files in, JSON diff out. Nothing is written to a CRM. |
-| Sending email and the outcomes (bounce, reply, wrong person) | **Simulated.** Outcomes are scripted in the sample data. |
-| Submit Feedback | **Simulated in the app.** Payloads are built. The stand-in logs them; the REST client doesn't send them (it's an MCP tool). One real report was sent by hand through the MCP on 2026-12-06 to test the tool (friction log entry 55). |
-| Approving drafts, credits and company picks | **Manual.** The AE clicks. |
-| Sign-in | **Simulated.** No password and no account; it only opens the workspace. |
-| Find audiences | **Real.** Live company and contact search by region (free) and Verify (1 credit per click). Rows are labeled with the region filter that found them, because search doesn't return a person's country; 15% of people came back under two regions (friction log entry 56). |
-| Saved audiences | **In this session only.** Saving to the ZoomInfo org is an MCP tool. I used the MCP while building, but the app can't call it live: the MCP refuses the app's API key and accepts only a person's sign-in (R5). |
-| AI research vs Scoops (account page) | **Recorded.** Our written findings from testing ZoomInfo's `account_research` through the MCP on 2026-12-06 (`config/research_checks.json`). Not a live call. |
-| Lookalike companies, ZoomInfo audiences | **Not built.** Shown as MCP-only, with the test results, because the REST app gets 403 at the MCP (R5). |
-| Seller profile | **Mirage's own.** `config/seller.json` describes the made-up seller and its ZoomInfo Scoop topics. ZoomInfo's GTM context was filled in for this seller as a test on 2026-12-06 and didn't change ZoomInfo's results (friction log entry 53), so Mirage keeps its own profile. |
+| Decision service (`mirage/hub/decisions.py`) | **Real.** Built from live ZoomInfo calls with the same engine as Mirage. Free calls only; it never verifies people. Measured on 2026-12-08: 8–9 calls and 131–150 KB of raw data per company, returned as a 2.6–3.5 KB decision (`docs/live-evidence.md`). |
+| Policy engine and audit (`mirage/hub/policy.py`) | **Real.** Scope, do-not-contact, one agent per person (collision window), named-account ownership, verified people only, consent in Europe, daily budget. Checked in that order on every proposed action. |
+| Prospecting agent | **Real.** Live company and contact search, and live verification within its 4-credit daily budget. Targets: Kimberly-Clark (a named account), Reckitt and Henkel. |
+| Account review agent (Mirage engine) | **Real.** Plan, resolve, detect, committee, enrich, decide and close the loop, on live data. |
+| Sending email and the outcomes (bounce, reply, wrong person) | **Simulated.** Outcomes are scripted in the stand-in data, and derived from the person's ID in live mode. |
+| Truth network corrections | **Real** objects (record ID, field, outcome, evidence). Corroboration by other customers, record updates and credits back are **simulated**. |
+| Buyer exchange | **Simulated.** Three made-up requests in `data/exchange.json`. The match and the responder's answer are computed; the buyer accepting is a button. |
+| Outcome pricing | **Illustrative.** Example prices to show the shape of the model. |
+| Mirage assistant, "why now" text and drafts | **Real** with an AI model key; the model uses ZoomInfo as tools. Without a key, scripted answers and a template writer, labeled as such. |
+| CRM | **Simulated.** CSV files in, JSON diff out. |
+| Submit Feedback | **Simulated in the app.** Payloads are built. One real report was sent by hand through the MCP on 2026-12-06 to test the tool (friction log entry 55). |
+| Sign-in | **Simulated.** No password and no account. |
+| Saved audiences, lookalikes, ZoomInfo's AI research | As in Mirage: saved in the session only; lookalikes not built (MCP only, R5); AI research shown as recorded test findings (`config/research_checks.json`). |
+| Agent identity per agent | **Not built on ZoomInfo's side.** All three agents share one ZoomInfo app, because ZoomInfo gives an app one live token at a time (R5). The hub keeps their usage apart itself. |
 
 ## Run it
 
@@ -64,42 +68,46 @@ cp .env.example .env          # stand-in mode works with no keys
 .venv/bin/uvicorn mirage.server:app --port 8765
 ```
 
-Open http://localhost:8765, click **Continue with company SSO** (simulated), then **Account review → Run review** with credits at 9, or **Find audiences → Search ZoomInfo**.
+Open http://localhost:8765 and click **Continue with company SSO** (simulated). On the Overview, click **Run agents**. Then try **Decisions** with any company, turn a policy off in **Agents and policies**, and send the allowed emails to fill the **Truth network**. **Account review agent** in the sidebar opens Mirage.
 
-To have the AI model write drafts and run the assistant, set `AI_API_KEY` in `.env` and restart.
+For live ZoomInfo data, set `ZOOMINFO_MODE=live` with `ZOOMINFO_CLIENT_ID` and `ZOOMINFO_CLIENT_SECRET` (GTM Studio → Custom Apps → Create, client credentials). To have the AI model write drafts and run Mirage's assistant, set `AI_API_KEY`. Restart after changing `.env`.
 
 ## Shared demo link
 
 The hosted link runs the same code with `SHARED_DEMO=1`. One ZoomInfo account and one AI key serve every visitor, so the server limits what visitors can spend:
 
-- **One review a day.** The server starts the account review as soon as it wakes (about 9 credits and a minute), and Home shows it being prepared. Everyone after that sees the same run. It is held in memory only, like every run, so when the free host sleeps and wakes, it runs a new one. An uptime monitor visits `/api/config` every 5 minutes to keep the host awake; on the first request of a new day the server starts that day's review in the background.
-- **A start-here guide.** Home shows a three-step guide (Account review, Find audiences, Outreach) that a visitor can hide.
-- **Daily caps.** After the review, visitors can spend 15 paid credits a day (Verify clicks, approved enrichments, picking a company) and ask 25 assistant questions. Free searches have no cap. Past a cap, the app says so and everything else keeps working.
-- **Credit floor.** When ZoomInfo's own balance header shows fewer than 300 credits left, the app switches to the stand-in data and says so on the sign-in screen. That way the link keeps working after the live credits are used.
-- Everyone shares one workspace, so a draft one visitor approves shows as sent for the next.
+- **One run a day.** When the server wakes, it runs Mirage's account review (about 9 credits and a minute), then the hub's agents (up to 4 credits). Everyone after that sees the same run. Runs are held in memory only, so when the free host sleeps and wakes it runs a new one. An uptime monitor visits `/api/config` every 5 minutes to keep the host awake; on the first request of a new day the server starts that day's run in the background.
+- **Start-here guides** on the hub's Overview and on Mirage's Home, which a visitor can hide.
+- **Daily caps.** Visitors can spend 15 paid credits a day (Mirage's Verify clicks, approved enrichments, picking a company) and make 25 assistant questions or decisions. Free searches have no cap. Past a cap, the app says so and everything else keeps working.
+- **Credit floor.** When ZoomInfo's balance header shows fewer than 300 credits left, the app switches to the stand-in data and says so on the sign-in screen.
+- Everyone shares one workspace, so a policy one visitor turns off is off for the next, and a draft one visitor approves shows as sent.
 
 **Deploying it.** `render.yaml` is a Render Blueprint for the free plan. In Render, choose New → Blueprint, pick this repository, and enter `ZOOMINFO_CLIENT_ID`, `ZOOMINFO_CLIENT_SECRET` and `AI_API_KEY` when asked. The free plan sleeps after 15 idle minutes, so the first visit after a pause takes about a minute. A ZoomInfo app token is revoked when the same app asks for a new one, so running the app locally with the same keys makes the two servers log each other out. Each one signs in again on its next call (friction log entry 30).
 
-## What to look at in the demo
-
-The journey: sign in → **Home** → **Find audiences** (search EMEA and North America, verify one person, save the audience) → **Account review** → an **Account page** → **Outreach** → **ZoomInfo activity**. The steps below walk the review itself in stand-in mode.
-
-1. **The list.** Five accounts need attention: three ranked, plus two that need a decision. The other seven sit under "other accounts with no strong reason this week".
-2. **Kimberly-Clark (#1).** A new Chief Supply Chain Officer, plans for two European distribution centers, and research on warehouse automation. All four seats are verified, with four drafts to approve.
-3. **Fanatics (#2) and Nike (#3): the champion move.**
-   - Fanatics' champion, Elena Brooks, has left. The card shows **Single-threaded**, blocks the email to her old address, and fills the Champion seat with a named replacement.
-   - She joined Nike, which is also in the book, so Nike moves up. Re-engaging her needs **your approval for 1 credit**. Approve it and a draft appears.
-   - Nike's Technical Evaluator is **Budget-Held**. Approve 1 credit and enrichment shows her email still at a past employer, so she moves to **Stale/Conflict** and a correction record is created.
-4. **Walmart: ambiguous.** ZoomInfo returns two companies named Walmart (United States and Canada). Nothing is enriched until you pick. Pick the US company and the review runs for it: it ranks #4 and its people are Budget-Held, because the budget is spent.
-5. **Meta Reality Labs: wrong level.** The domain matches Meta Platforms as a whole, and there's no record for the division, so the company-wide signals (a data center campus) don't rank it.
-6. **The assistant.** Click "Who runs warehouse automation at Kimberly-Clark in Europe?"
-   - The trace shows a free ZoomInfo search that finds three people, then asks before spending 3 credits.
-   - Approve it. Oliver Grant (UK) is verified and gets a draft. Katrin Vogel (Germany) is verified, but ZoomInfo returns no consent basis, so the tool suggests an intro instead of an email. Sofia Marchetti's email is at a past employer, so she's held and a correction is recorded.
-7. **ZoomInfo layer.** On by default: solid red marks what ZoomInfo provided, dashed red marks where it fell short (R1–R7). The toggle in the header hides the gap markers.
-8. **Send and run details.** Approve drafts, then **Send approved** (simulated). Tomas Reyes's email bounces and becomes a correction. **Run details** shows the plan, every call with estimated and charged credits, the guardrails, the corrections, the Submit Feedback payloads and the CRM diff.
-9. **Gated tools.** Set `STANDIN_GATED_TOOLS=search_intent,find_recommended_contacts` and restart. The run completes on Scoops, job changes and new leaders, and run details show "not in plan".
-
 ## How it works
+
+```
+                         Agent Hub (Meridian's revenue operations leader)
+   ┌──────────────────────┬───────────────────────────┬──────────────────────┐
+   │ Account review agent │ Prospecting agent          │ Exchange responder    │
+   │ (Mirage engine)      │ search, verify, email      │ answers buyer requests│
+   └──────────┬───────────┴─────────────┬─────────────┴──────────┬───────────┘
+              │ proposed actions        │                        │
+              ▼                         ▼                        ▼
+        Policy engine: scope → do not contact → one agent per person → named accounts
+                       → verified only → consent in Europe → daily budget
+              │ allowed / held / blocked, written to the audit log
+              ▼
+        Simulated send → outcomes → corrections (truth network) → billing
+
+   Decisions: company in → free ZoomInfo calls → engine scores and places people → one cited object out
+```
+
+**The policy engine** (`mirage/hub/policy.py`) checks every proposed action in a fixed order; the first policy that stops it decides the verdict. "Held" means a person or another agent can unblock it (verify first, route to the account owner, ask for an intro). "Blocked" means it doesn't happen (opted out, another agent already contacted the person this week, the record conflicts with itself). Turning a policy off re-checks every action in the original order.
+
+**Decisions** (`mirage/hub/decisions.py`) run the Mirage engine on one company with a budget of 0, so only free calls run. A wrapper counts the calls, rows and bytes they return (raw response bytes in live mode). The decision opens the email on a Scoop or a new leader, never on intent data, which a prospect can't see.
+
+**Mirage, the account review agent,** runs seven steps:
 
 ```
 Rep's book (CSV)                                  ZoomInfo (stand-in or live)
@@ -121,90 +129,71 @@ Rep's book (CSV)                                  ZoomInfo (stand-in or live)
 
 **Search wide, enrich narrow.** Free calls cover the whole book. Paid enrichment runs only for the top accounts and the people chosen for outreach, and stops at the budget.
 
-**Code decides, the AI model writes.** Ranking accounts and placing people in seats are weighted scores and rules in code, so evals give the same answer on every run. For drafts, the model gets only the evidence items, first names, titles and seats; it never gets emails or phones. It must cite evidence IDs, and the cited evidence is shown under each draft so the AE can check it before approving. Drafts that cite unknown evidence, or that name someone who isn't cleared, are dropped. A refusal, an error or invalid JSON falls back to the template writer and is noted in the run details.
+**Code decides, the AI model writes.** Ranking accounts and placing people in seats are weighted scores and rules in code, so evals give the same answer on every run. For drafts, the model gets only the evidence items, first names, titles and seats; it never gets emails or phones. It must cite evidence IDs, and the cited evidence is shown under each draft. Drafts that cite unknown evidence, or that name someone who isn't cleared, are dropped. A refusal, an error or invalid JSON falls back to the template writer and is noted in the run details.
 
-**The assistant uses the same rules.** Its tools are `get_account` (this week's review), ZoomInfo `search_contacts`, `search_scoops`, `search_intent` and `enrich_contacts`. Searches are free and run straight away. When the model asks to enrich, the loop pauses and the AE sees the credit cost with Approve and Not now buttons; only then does the paid call run. Code then applies the verification rules and writes drafts for people who pass. The model sees names, titles, countries and states, never emails or phones. If the model is unreachable, the question is answered in scripted mode and the answer says so.
+**Mirage's assistant uses the same rules.** Its tools are `get_account` (this week's review), ZoomInfo `search_contacts`, `search_scoops`, `search_intent` and `enrich_contacts`. Searches run straight away. When the model asks to enrich, the loop pauses and the AE approves the credit cost first.
 
 ### Verification rules
 
-| Person state | How they get there | What the card shows |
+| Person state | How they get there | What happens |
 |---|---|---|
-| Unverified candidate | Found by free search | Seat filled, no draft |
-| Verified | Enriched; still at the company; email domain matches the company | A draft. Contactable shows yes, no or unknown. "No" (opted out) blocks the draft. |
+| Unverified candidate | Found by free search | Seat filled, no email |
+| Verified | Enriched; still at the company; email domain matches the company | Email allowed, unless opted out or a European contact with unknown consent |
 | Budget-Held | Placed in a seat, but the budget ran out before enrichment | An "Approve N credit" button |
-| Stale/Conflict | Left the company, enriched at a different company, or email domain doesn't match | Blocked, with next steps and a correction record |
-| Ambiguous | More than one plausible match | Blocked, with candidates to pick from |
+| Stale/Conflict | Left the company, enriched at a different company, or email domain doesn't match | Blocked, with a correction record |
+| Ambiguous | More than one plausible company match | Blocked, with candidates to pick from |
 
-A Verified person can still be blocked: an opt-out blocks the draft, and a European contact whose consent status is unknown gets "ask for an intro" instead of a draft.
-
-A signal counts only when it comes from a call and is dated within 90 days. Otherwise it's marked Insufficient Signal and adds nothing. An account needs a score of at least 40 from at least two kinds of signal to rank.
+A signal counts only when it comes from a call and is dated within 90 days. An account needs a score of at least 40 from at least two kinds of signal to rank, or to get "Act now" as a decision.
 
 ### Data rules
 
 - Nothing from ZoomInfo is written to disk. ZoomInfo's terms ban automated caching, so runs live in memory and clear on restart.
-- Emails and phones are masked as soon as enrichment returns, and the raw values are never stored. A test checks the whole run output for unmasked emails.
-- People outside the review (a former champion at a new company, people the assistant finds) are never enriched automatically. The AE approves the credit.
-- The sample data uses real company names as targets, but the people, emails, signals and events are made up and use `.example` domains. The seller is made up. In live mode, `data/live/accounts.csv` has the same companies with their real domains.
+- Emails and phones are masked as soon as enrichment returns, and the raw values are never stored. Tests check run and hub output for unmasked emails.
+- In live mode, real people appear as first name and last initial.
+- The stand-in data uses real company names as targets, but the people, emails, signals and events are made up and use `.example` domains. The seller, the buyer requests and their companies are made up.
 
 ## Configuration
 
 | Setting | Where | Default |
 |---|---|---|
 | `ZOOMINFO_MODE` | `.env` | `standin` (or `live`) |
-| `ZOOMINFO_CLIENT_ID`, `ZOOMINFO_CLIENT_SECRET` | `.env` | empty; needed for live mode (GTM Studio → Custom Apps → Create, client credentials) |
+| `ZOOMINFO_CLIENT_ID`, `ZOOMINFO_CLIENT_SECRET` | `.env` | empty; needed for live mode |
 | `ZOOMINFO_TOKEN_URL`, `ZOOMINFO_API_BASE` | `.env` | the GTM API values from the docs |
-| `AI_API_KEY` | `.env` | empty (template writer) |
-| `RUN_CREDIT_BUDGET` | `.env` | 9 (the UI can change it per run) |
-| `STANDIN_GATED_TOOLS` | `.env` | empty |
-| `SHARED_DEMO` | host settings | off; `1` turns on the shared-link guards below |
+| `AI_API_KEY` | `.env` | empty (template writer, scripted assistant) |
+| `RUN_CREDIT_BUDGET` | `.env` | 9 (Mirage's review; the UI can change it per run) |
+| `STANDIN_GATED_TOOLS` | `.env` | empty; e.g. `search_intent` to exercise the fallbacks |
+| `SHARED_DEMO` | host settings | off; `1` turns on the shared-link guards |
 | `DEMO_DAILY_PAID_CREDITS`, `DEMO_DAILY_QUESTIONS`, `DEMO_CREDIT_FLOOR` | host settings | 15, 25, 300 |
-| Seller, intent topics, Scoop topics, signal window, top K | `config/seller.json` | Meridian Supply; Supply Chain Automation, Warehouse Automation, Demand Planning; Scoop topic IDs 178, 102, 321, 225, 34; 90 days; 3 |
-| Seat definitions and enrichment priority | `config/seats.json` | Champion (supply chain or operations director/VP), Economic Buyer (C-level), Technical Evaluator (IT), Security/Procurement |
+| Agents: owner, platform, scopes, daily budget, prospecting targets | `config/agents.json` | three agents; prospecting budget 4 |
+| Policies and their order, collision window | `config/policies.json` | all on; 14 days |
+| Buyer requests | `data/exchange.json` | three made-up requests |
+| Seller, intent topics, Scoop topics, signal window, top K | `config/seller.json` | Meridian Supply; Scoop topic IDs 178, 102, 321, 225, 34; 90 days; 3 |
+| Seat definitions | `config/seats.json` | Champion, Economic Buyer, Technical Evaluator, Security/Procurement |
 | Scoring weights | `config/scoring.json` | |
-| Credit costs | `mirage/zoominfo/base.py` | 1 per new contact or company; a repeat the same day is free (measured live on 2026-12-06) |
+| Credit costs | `mirage/zoominfo/base.py` | 1 per new contact or company; a repeat the same day is free |
 
 `.env` is git-ignored. Only `.env.example` is committed.
 
 ## Tests and evals
 
 ```bash
-.venv/bin/python -m pytest -q          # 84 tests, no network, no keys
+.venv/bin/python -m pytest -q          # 94 tests, no network, no keys
 .venv/bin/python -m evals.run_evals    # scores against hand labels; --write saves evals/results.md
 ```
 
 The tests cover:
-- the ledger: no paid call that doesn't fit, and estimate versus charge;
-- resolution, including parent versus subsidiary;
-- signal windows and weak versus strong "why now";
-- every verification rule;
-- masking;
-- writer validation, plus the model's refusal, bad-JSON and bad-citation paths (with a fake client);
-- the champion-moved flow across two accounts, the Budget-Held flow, picking an ambiguous company, and the division flag;
-- the assistant: approval before any paid call, the European consent rule, declining, and the model's tool loop and error fallback (with a fake client);
-- gated-tool fallbacks;
-- the close loop;
-- the API;
-- the shared-link guards: the review that starts when the server wakes, one review a day, the daily caps, and the switch to stand-in data below the credit floor.
+- **the hub:** each policy and their order, the collision window, budgets, scope; a full run of the three agents with the expected verdict for each person; re-checking after a policy change; locked policies; sending and the truth network; outcome billing; the exchange; decisions (act now, ambiguous then picked, no match, never opening on intent); the API;
+- **Mirage:** the ledger, resolution (including parent versus subsidiary), signal windows, every verification rule, masking, writer validation and the model's refusal, bad-JSON and bad-citation paths (with a fake client), the champion-moved and Budget-Held flows, the assistant's approval loop and European consent rule, gated-tool fallbacks, the close loop and the API;
+- **the shared link:** the run that starts when the server wakes, one run a day, the daily caps, and the switch to stand-in data below the credit floor.
 
-The guardrails are checked at budgets from 0 to 60.
-
-**Eval results on the stand-in data** (`evals/results.md`): match accuracy 12/12, "what changed" precision 16/16, seat precision 16/16, must-hold cases 7/7 (including two from the assistant), guardrails held at all 7 budgets.
-
-These scores check the **logic** against labels written from the scenario design. They say nothing about ZoomInfo's data quality, because the data was built to test the logic. The real test is the same labels on public companies in live mode (`data/live/accounts.csv`).
-
-## Going live (checklist)
-
-1. Done 2026-12-06: client ID and secret in `.env` (created in GTM Studio under Custom Apps, client credentials).
-2. Done: token flow, company search, `User-Agent` and response shape confirmed.
-3. Done: contact search, Scoops (with topic filters), recommendations and lookups fixed from real responses. Intent is not in the free plan. Company-signal enrichment ran live (it returned the same rows as Scoops search).
-4. Done in `docs/friction-log.md` (entries 11-57) and `docs/live-evidence.md`: cost, coverage, freshness, email domains, accuracy bands, mid-market coverage by segment, job changes, Scoop relevance with and without topic filters, account matching, response size, the MCP server and ZoomInfo's AI research tools. The evidence comes from 118 enriched people, about 600 free calls and 5 AI research briefs (131 data credits, 65 AI credits). Reproduce with `evals/live_free_checks.py` (free), and `evals/live_evidence.py`, `evals/live_evidence_round2.py` and `evals/live_evidence_round3.py` (all three spend credits).
-5. Done 2026-12-07: the demo video was recorded in live mode, with contact details masked. Still open: label the 12 companies in `data/live/accounts.csv` and run the evals on them.
+**Eval results on the stand-in data** (`evals/results.md`): match accuracy 12/12, "what changed" precision 16/16, seat precision 16/16, must-hold cases 7/7, guardrails held at all 7 budgets. These check the logic against labels written from the scenario design. They say nothing about ZoomInfo's data quality. Live measurements are in `docs/live-evidence.md`.
 
 ## Layout
 
 ```
 mirage/
-  engine.py        the seven steps, rep actions, metrics, per-account ZoomInfo value and gaps
+  hub/             Agent Hub: hub.py (runs the agents), policy.py, decisions.py, truth.py, exchange.py
+  engine.py        Mirage's seven steps, rep actions, metrics, per-account ZoomInfo value and gaps
   workspace.py     Find audiences: search by region, Verify, saved audiences (in memory)
   assistant.py     chat panel: AI tool use over ZoomInfo, or scripted answers without a key
   scoring.py       match score, signal weights, "why now", seat fit (code decides)
@@ -215,23 +204,20 @@ mirage/
   zoominfo/        base interface, stand-in client, live REST client
   server.py        FastAPI app and JSON API
   shared_demo.py   daily caps and credit floor for the shared link
-web/               index.html (sign-in + shell), app.js (account review + assistant), views.js (other screens)
-config/            seller, seats, scoring weights, research_checks.json (recorded R1 findings)
-data/standin/      sample world + the AE's book;  data/live/  the same companies with real domains
-evals/             hand labels, the eval script, and the live measurement scripts (live_free_checks.py free; live_evidence*.py paid)
-docs/              friction log and live-evidence.md (measured results from the live API and MCP)
-zoominfo-improvements.md   recommendations to ZoomInfo (R1–R7)
+web/               index.html (sign-in + shell), hub.js (Agent Hub), app.js (account review + assistant), views.js (Mirage's other screens, routing)
+config/            agents, policies, seller, seats, scoring weights, research_checks.json
+data/              standin/ sample world and book; live/ the same companies with real domains; exchange.json
+evals/             hand labels, the eval script, and the live measurement scripts
+docs/              friction log and live-evidence.md
+zoominfo-improvements.md   the four bets and the near-term fixes (R1–R7)
 tests/             pytest
 ```
 
 ## Known limits
 
 - Live mode ran on a free-tier account. Intent and webhooks aren't in that plan, so those paths are tested only in stand-in mode.
-- Free repeat enrichment was checked within one day only.
-- The evals are labeled on stand-in data. The live companies aren't labeled yet (checklist item 5).
-- Seat placement uses department, level and title keywords. It will miss committees that don't follow titles. Hovering a seat shows why each person was placed.
-- The scripted assistant understands only a few question shapes. Open questions need the AI model key.
-- The assistant's conversation is kept in memory with the run and clears on restart.
-- Sending, outcomes and CRM write-back are simulated.
-- Sign-in is simulated. Saved audiences and Find audiences results live in memory and clear on restart.
-- Find audiences shows up to 25 people per company and region (one page of ZoomInfo's search).
+- All three agents share one ZoomInfo app and token. Separate identities per agent need ZoomInfo's side (R5).
+- The truth network's corroboration, record updates and credits back, the buyer exchange and outcome prices are simulated.
+- Decisions use Mirage's seat rules (department, level and title keywords), so they miss committees that don't follow titles. Each seat shows why the person was placed.
+- The evals are labeled on stand-in data. The live companies aren't labeled yet.
+- Sending, outcomes and CRM write-back are simulated. Sign-in is simulated. Everything lives in memory and clears on restart.

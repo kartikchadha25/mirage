@@ -22,6 +22,7 @@ def shared(monkeypatch):
     monkeypatch.setitem(server.STATE, "latest_day", None)
     monkeypatch.setitem(server.STATE, "workspace", None)
     monkeypatch.setitem(server.STATE, "review_status", "idle")
+    monkeypatch.setitem(server.STATE, "hub", None)
     return TestClient(server.app), guard
 
 
@@ -109,3 +110,16 @@ def test_a_server_kept_awake_rolls_over_to_a_new_day(shared):
             break
         time.sleep(0.1)
     assert ws["latest_run"] != first and server.STATE["latest_day"] == date.today()
+
+
+def test_shared_link_runs_the_hub_with_the_daily_review(shared):
+    client, guard = shared
+    assert client.get("/api/hub").json()["ran"] is False
+    first = client.post("/api/hub/run").json()
+    assert first["ran"] and first["proposals"]
+    again = client.post("/api/hub/run").json()
+    assert again["review_run"] == first["review_run"]  # one run a day, shared
+    client.post("/api/hub/decide", json={"name": "Nike"})
+    client.post("/api/hub/decide", json={"name": "Fanatics"})
+    blocked = client.post("/api/hub/decide", json={"name": "Walmart"})
+    assert blocked.status_code == 429  # decisions count against the daily question cap

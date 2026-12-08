@@ -35,7 +35,7 @@ const FEATURES = [
 
 // Sign-in (simulated) -------------------------------------------------------------------
 const signedIn = () => sessionStorage.getItem("mirage.signedIn") === "1";
-$("#signin-btn").addEventListener("click", () => { sessionStorage.setItem("mirage.signedIn", "1"); location.hash = "#/home"; route(); });
+$("#signin-btn").addEventListener("click", () => { sessionStorage.setItem("mirage.signedIn", "1"); location.hash = "#/hub"; route(); });
 $("#signout").addEventListener("click", () => { sessionStorage.removeItem("mirage.signedIn"); route(); });
 
 // Router ------------------------------------------------------------------------------
@@ -45,7 +45,24 @@ async function route() {
     return;
   }
   $("#signin").classList.add("hidden"); $("#app").classList.remove("hidden");
-  const [name, param] = (location.hash.replace(/^#\/?/, "") || "home").split("/");
+  const [name, param] = (location.hash.replace(/^#\/?/, "") || "hub").split("/");
+  document.body.classList.toggle("in-hub", name === "hub");
+  document.body.classList.toggle("in-mirage", name !== "hub");
+  if (name === "hub") {
+    const sub = HUB_VIEWS[param] ? param : "overview";
+    document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-hub"));
+    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.view === `hub-${sub}`));
+    $("#page-title").textContent = HUB_VIEWS[sub][0];
+    $("#page-sub").textContent = HUB_VIEWS[sub][1];
+    document.title = sub === "overview" ? "Agent Hub · Meridian Supply" : `${HUB_VIEWS[sub][0]} · Agent Hub`;
+    window.CURRENT = { view: "hub", param: sub };
+    renderHub();
+    await Promise.all([loadHub(), WS ? null : refreshWorkspace()]);
+    renderHub();
+    window.scrollTo(0, 0);
+    return;
+  }
+  document.title = "Mirage · Meridian Supply";
   const view = VIEWS[name] ? name : "home";
   document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${view}`));
   document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active",
@@ -68,6 +85,7 @@ async function refreshWorkspace() {
 
 function renderCurrent() {
   const { view, param } = window.CURRENT || { view: "home" };
+  if (view === "hub") { renderHub(); return; }
   renderSidebar();
   if (view === "home") renderHome();
   else if (view === "find") renderFind();

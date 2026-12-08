@@ -1,0 +1,51 @@
+{
+  "_note": "Meridian's policies, enforced by the Agent Hub on every agent action. The order is the order they are checked.",
+  "policies": [
+    {
+      "policy_id": "scope",
+      "name": "Agent scope",
+      "rule": "An agent can only take actions in its scopes.",
+      "enabled": true,
+      "locked": true
+    },
+    {
+      "policy_id": "do_not_contact",
+      "name": "Do not contact",
+      "rule": "Never contact a person who has opted out.",
+      "enabled": true,
+      "locked": true
+    },
+    {
+      "policy_id": "collision",
+      "name": "One agent per person",
+      "rule": "A person contacted by one agent isn't contacted by another within the window.",
+      "enabled": true,
+      "window_days": 14
+    },
+    {
+      "policy_id": "named_accounts",
+      "name": "Named-account ownership",
+      "rule": "Only the owning AE's agent contacts people at a named account. Others are routed to the owner.",
+      "enabled": true
+    },
+    {
+      "policy_id": "verified_only",
+      "name": "Verified people only",
+      "rule": "Email only people whose record was verified by enrichment.",
+      "enabled": true
+    },
+    {
+      "policy_id": "eu_consent",
+      "name": "Consent in Europe",
+      "rule": "No cold email to a European contact with unknown consent. Ask for an intro instead.",
+      "enabled": true
+    },
+    {
+      "policy_id": "budget",
+      "name": "Daily credit budget",
+      "rule": "Paid calls stop at the agent's daily budget.",
+      "enabled": true,
+      "locked": true
+    }
+  ]
+}
