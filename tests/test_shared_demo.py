@@ -80,3 +80,15 @@ def test_a_failed_review_is_not_shared(shared, monkeypatch):
         return out
     monkeypatch.setattr(run, "to_dict", failed)
     assert client.post("/api/runs", json={}).json()["run_id"] != first["run_id"]
+
+
+def test_review_starts_when_the_server_wakes(shared):
+    import time
+    _, _ = shared
+    with TestClient(server.app) as client:  # runs the startup hook
+        for _ in range(50):
+            ws = client.get("/api/workspace").json()
+            if ws["review_status"] != "running":
+                break
+            time.sleep(0.1)
+        assert ws["review_status"] == "ready" and ws["latest_run"]

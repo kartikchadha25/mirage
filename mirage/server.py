@@ -31,7 +31,7 @@ app = FastAPI(title="Mirage")
 RUNS: Dict[str, Run] = {}
 WEB = ROOT / "web"
 STATE: Dict = {"client": None, "client_mode": None, "workspace": None, "latest_run": None, "latest_day": None,
-                 "latest_mode": None}
+                 "latest_mode": None, "review_status": "idle"}
 
 
 def _client(s):
@@ -131,14 +131,42 @@ def config():
 def create_run(req: RunRequest):
     if not shared_demo.enabled():
         return _create_run(req)
-    # Shared link: one review per day, reused by every visitor, so opening the review costs nothing more.
+    return _shared_review()
+
+
+def _shared_review() -> Dict:
+    """Shared link: one review per day, reused by every visitor, so opening the review costs nothing more."""
     with shared_demo.LOCK:
         run = RUNS.get(STATE["latest_run"] or "")
         if run and STATE["latest_day"] == date.today() and STATE["latest_mode"] == load_settings().mode:
             out = run.to_dict()
             if out["metrics"]["resolved"]:  # a review that failed (for example on auth) is retried, not shared
                 return out
-        return _create_run(RunRequest(budget=None, top_k=None))
+        STATE["review_status"] = "running"
+        try:
+            out = _create_run(RunRequest(budget=None, top_k=None))
+        except Exception:
+            STATE["review_status"] = "failed"
+            raise
+        STATE["review_status"] = "ready" if out["metrics"]["resolved"] else "failed"
+        return out
+
+
+@app.on_event("startup")
+def _prepare_shared_review() -> None:
+    """A free host sleeps when idle and loses the in-memory review, so a shared link starts today's review
+    as soon as it wakes. The first visitor sees it being prepared instead of an empty Home."""
+    if not shared_demo.enabled():
+        return
+    import threading
+
+    def work():
+        try:
+            _shared_review()
+        except Exception:  # the visitor can still run it from Account review, which shows the error
+            pass
+    STATE["review_status"] = "running"
+    threading.Thread(target=work, daemon=True).start()
 
 
 def _create_run(req: RunRequest):
@@ -170,6 +198,7 @@ def _create_run(req: RunRequest):
 def workspace():
     out = _workspace().to_dict()
     out["latest_run"] = STATE["latest_run"] if STATE["latest_run"] in RUNS else None
+    out["review_status"] = STATE["review_status"]
     out["research_checks"] = load_json("research_checks.json")
     seller = load_json("seller.json")
     out["seller"] = {k: seller.get(k) for k in ("company", "product", "scoop_topic_ids", "_scoop_topics_note",

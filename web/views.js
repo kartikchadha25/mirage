@@ -116,9 +116,13 @@ function renderHome() {
   const counted = calls.reduce((n, c) => n + (c.credits_charged || 0), 0);
   const notInPlan = [...new Set(calls.filter((c) => c.status === "not_in_plan").map((c) => c.tool))];
   const bal = balance();
+  const preparing = !RUN && WS && WS.review_status === "running";
+  if (preparing) pollReview();
+  const shared = CFG.shared_demo && CFG.shared_demo.shared;
+  const showGuide = shared && sessionStorage.getItem("mirage.guide") !== "hidden";
   const status = (a) => {
     const r = byName[a.account_id];
-    if (!r) return `<span class="faint">Not reviewed yet</span>`;
+    if (!r) return `<span class="faint">${preparing ? "Reviewing…" : "Not reviewed yet"}</span>`;
     if (r.rank) return `<span class="chip flag">#${r.rank} this week</span>`;
     if (r.resolution === "Ambiguous") return `<span class="chip gap">Pick company · R7</span>`;
     return `<span class="faint">No strong signal</span>`;
@@ -126,8 +130,21 @@ function renderHome() {
   $("#view-home").innerHTML = `
     <div class="hero"><h2>Good morning, Jordan</h2>
       <p>${esc(weekday())} · ${book.length} named accounts across EMEA and North America · ${CFG.mode === "live" ? "live ZoomInfo data" : "sample data"}</p></div>
+    ${showGuide ? `<div class="card guide"><div class="guide-head"><h4>New here? Try it in three steps</h4>
+        <button class="linkbtn" onclick="hideGuide()">Hide</button></div>
+      <p class="muted">You're Jordan, an account executive at Meridian Supply (a made-up company) with 12 real target accounts. ${CFG.mode === "live" ? "Mirage runs on live ZoomInfo data." : "This copy runs on stand-in data shaped like ZoomInfo's."}</p>
+      <div class="guide-steps">
+        <div class="gstep"><span class="num">1</span><div><div class="what">Account review</div><div class="why">This week's ranked accounts, who's in each buying committee, and outreach drafts. ${preparing ? "Being prepared now, about a minute." : ""}</div>
+          <button class="primary" onclick="go('#/accounts')">Open review</button></div></div>
+        <div class="gstep"><span class="num">2</span><div><div class="what">Find audiences</div><div class="why">Search ZoomInfo for supply chain leaders by region. Search is free.</div>
+          <button class="zi-btn" onclick="presetFind(['EMEA'])">Find in EMEA</button></div></div>
+        <div class="gstep"><span class="num">3</span><div><div class="what">Outreach</div><div class="why">Approve or hold each draft. Every draft cites the ZoomInfo record behind it. Sending is simulated.</div>
+          <button onclick="go('#/outreach')">Outreach</button></div></div>
+      </div>
+      <p class="faint small">Red <b>ZoomInfo</b> tags mark data from a ZoomInfo call. Dashed <b>R1–R7</b> tags mark gaps, explained in <a href="https://github.com/kartikchadha25/mirage/blob/main/zoominfo-improvements.md" target="_blank" rel="noopener">zoominfo-improvements.md</a>.</p>
+    </div>` : ""}
     <div class="tiles">
-      <div class="tile"><span class="l">This week's review</span><span class="v">${RUN ? `${RUN.metrics.ranked} of ${RUN.metrics.accounts_in_book}` : "Not run"}</span><span class="s">${RUN ? "accounts worth a move" : "takes 1–2 minutes"}</span></div>
+      <div class="tile"><span class="l">This week's review</span><span class="v">${RUN ? `${RUN.metrics.ranked} of ${RUN.metrics.accounts_in_book}` : preparing ? "Preparing…" : "Not run"}</span><span class="s">${RUN ? "accounts worth a move" : preparing ? "running on live ZoomInfo data, about a minute" : "takes 1–2 minutes"}</span></div>
       <div class="tile"><span class="l">Drafts waiting</span><span class="v">${openDrafts().length}</span><span class="s">verified people only</span></div>
       <div class="tile"><span class="l">People verified</span><span class="v">${verifiedRun + (WS ? WS.verified : 0)}</span><span class="s">still at the company, email matches</span></div>
       <div class="tile zi"><span class="l">ZoomInfo credits</span><span class="v">${bal !== null ? bal.toLocaleString() : "–"}</span><span class="s">${bal !== null ? `left on the account · ${counted} counted this session` : `${counted} counted this session`}</span></div>
@@ -153,6 +170,7 @@ function renderHome() {
         <div class="card"><h4>What changed this week</h4>
           ${ranked.length ? ranked.map((a) => `<div class="changed"><div class="n">${esc(a.account.name)} <span class="chip zi layer-only">${esc(a.zoominfo_used.slice(0, 2).join(", ") || "ZoomInfo")}</span></div>
             <div class="muted">${esc(a.headline)}</div><button class="linkbtn" onclick="go('#/account/${a.account.account_id}')">Open account</button></div>`).join("")
+            : preparing ? `<div class="muted"><span class="spinner"></span> Preparing today's review: matching the 12 accounts in ZoomInfo, reading Scoops and new leaders, and filling buying committees. This page updates on its own in about a minute.</div>`
             : `<div class="muted">Run the review to see which accounts changed: new Scoops, new leaders and champion moves from ZoomInfo.</div>`}
         </div>
         <div class="card"><h4>ZoomInfo in this workspace</h4>
@@ -166,6 +184,18 @@ function renderHome() {
       </div>
     </div>`;
 }
+
+let REVIEW_POLL = null;
+function pollReview() {
+  if (REVIEW_POLL) return;
+  REVIEW_POLL = setTimeout(async () => {
+    REVIEW_POLL = null;
+    await refreshWorkspace();
+    if ((window.CURRENT || {}).view === "home") renderCurrent();
+  }, 4000);
+}
+
+function hideGuide() { sessionStorage.setItem("mirage.guide", "hidden"); renderHome(); }
 
 function presetFind(regions, accountIds) {
   FIND.regions = new Set(regions);

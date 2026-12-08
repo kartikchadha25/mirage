@@ -72,7 +72,8 @@ To have the AI model write drafts and run the assistant, set `AI_API_KEY` in `.e
 
 The hosted link runs the same code with `SHARED_DEMO=1`. One ZoomInfo account and one AI key serve every visitor, so the server limits what visitors can spend:
 
-- **One review a day.** The first visitor of the day runs the account review (about 9 credits). Everyone after that sees the same run. It is held in memory only, like every run, so if the host restarts, the next visit runs a new one.
+- **One review a day.** The server starts the account review as soon as it wakes (about 9 credits and a minute), and Home shows it being prepared. Everyone after that sees the same run. It is held in memory only, like every run, so when the free host sleeps and wakes, it runs a new one.
+- **A start-here guide.** Home shows a three-step guide (Account review, Find audiences, Outreach) that a visitor can hide.
 - **Daily caps.** After the review, visitors can spend 15 paid credits a day (Verify clicks, approved enrichments, picking a company) and ask 25 assistant questions. Free searches have no cap. Past a cap, the app says so and everything else keeps working.
 - **Credit floor.** When ZoomInfo's own balance header shows fewer than 300 credits left, the app switches to the stand-in data and says so on the sign-in screen. That way the link keeps working after the live credits are used.
 - Everyone shares one workspace, so a draft one visitor approves shows as sent for the next.
@@ -167,7 +168,7 @@ A signal counts only when it comes from a call and is dated within 90 days. Othe
 ## Tests and evals
 
 ```bash
-.venv/bin/python -m pytest -q          # 82 tests, no network, no keys
+.venv/bin/python -m pytest -q          # 83 tests, no network, no keys
 .venv/bin/python -m evals.run_evals    # scores against hand labels; --write saves evals/results.md
 ```
 
@@ -183,7 +184,7 @@ The tests cover:
 - gated-tool fallbacks;
 - the close loop;
 - the API;
-- the shared-link guards: one review a day, the daily caps, and the switch to stand-in data below the credit floor.
+- the shared-link guards: the review that starts when the server wakes, one review a day, the daily caps, and the switch to stand-in data below the credit floor.
 
 The guardrails are checked at budgets from 0 to 60.
 
