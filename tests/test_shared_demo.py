@@ -119,6 +119,10 @@ def test_shared_link_runs_the_hub_with_the_daily_review(shared):
     assert first["ran"] and first["proposals"]
     again = client.post("/api/hub/run").json()
     assert again["review_run"] == first["review_run"]  # one run a day, shared
+    # the shared link opens where the demo video ends: a decision made, emails sent, a buyer accepted
+    assert len(first["decisions"]) == 1
+    assert any(p["outcome"] for p in first["proposals"])
+    assert any(r.get("revealed") for r in first["exchange"])
     client.post("/api/hub/decide", json={"name": "Nike"})
     client.post("/api/hub/decide", json={"name": "Fanatics"})
     blocked = client.post("/api/hub/decide", json={"name": "Walmart"})

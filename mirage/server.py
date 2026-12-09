@@ -156,9 +156,34 @@ def _shared_review() -> Dict:
         if out["metrics"]["resolved"]:
             try:
                 _run_hub(RUNS[STATE["latest_run"]])
+                _stage_shared_hub()
             except Exception as e:  # the review still stands; the hub shows the error
                 STATE["hub_error"] = f"{type(e).__name__}: {e}"
         return out
+
+
+def _stage_shared_hub() -> None:
+    """Shared link: take the hub to where the demo video ends, so no page opens empty. Decide on the first
+    book account (free calls only), send the allowed emails (simulated), and have a buyer accept the first
+    answered exchange request. Each step is skipped on its own if it fails."""
+    h = _hub()
+    if not h.ran:
+        return
+    accounts, _ = load_book(DATA_DIR / ("live" if h.mode == "live" else "standin"))
+    steps = []
+    if accounts and not h.decisions:
+        a = accounts[0]
+        steps.append(lambda: h.decide(a.name, a.domain or ""))
+    steps.append(h.send)
+    answered = [r for r in h.requests if r.get("response") and not r.get("revealed")]
+    if answered:
+        steps.append(lambda: h.accept(answered[0]["request_id"]))
+    for step in steps:
+        try:
+            step()
+        except Exception as e:
+            STATE["hub_error"] = f"{type(e).__name__}: {e}"
+    GUARD.note_balance(h.client)
 
 
 @app.on_event("startup")
@@ -395,6 +420,7 @@ def hub_run():
             run = RUNS.get(STATE["latest_run"] or "")
             if run is not None and not _hub().ran:  # today's review already existed
                 _run_hub(run)
+                _stage_shared_hub()
         return _hub_view()
     run = RUNS.get(STATE["latest_run"] or "")
     if run is None or STATE["latest_mode"] != load_settings().mode:
