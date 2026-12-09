@@ -77,6 +77,7 @@ For live ZoomInfo data, set `ZOOMINFO_MODE=live` with `ZOOMINFO_CLIENT_ID` and `
 The hosted link runs the same code with `SHARED_DEMO=1`. One ZoomInfo account and one AI key serve every visitor, so the server limits what visitors can spend:
 
 - **One run a day.** When the server wakes, it runs Mirage's account review (about 9 credits and a minute), then the hub's agents (up to 4 credits). Everyone after that sees the same run. Runs are held in memory only, so when the free host sleeps and wakes it runs a new one. An uptime monitor visits `/api/config` every 5 minutes to keep the host awake; on the first request of a new day the server starts that day's run in the background.
+- **Opens where the demo video ends.** After the day's run, the server asks for a decision on the first book account (Kimberly-Clark, free calls only), sends the allowed emails (simulated) and has a buyer accept the first exchange request, so no hub screen opens empty.
 - **Start-here guides** on the hub's Overview and on Mirage's Home, which a visitor can hide.
 - **Daily caps.** Visitors can spend 15 paid credits a day (Mirage's Verify clicks, approved enrichments, picking a company) and make 25 assistant questions or decisions. Free searches have no cap. Past a cap, the app says so and everything else keeps working.
 - **Credit floor.** When ZoomInfo's balance header shows fewer than 300 credits left, the app switches to the stand-in data and says so on the sign-in screen.

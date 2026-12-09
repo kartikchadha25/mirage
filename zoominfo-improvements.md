@@ -62,7 +62,7 @@ The same engine answers for a whole book or a territory. Free when it only reads
 - ZoomInfo's AI research briefs, the nearest thing to a decision today, missed or contradicted ZoomInfo's own records in 5 of 5 tests. Kimberly-Clark's brief said "No M&A risk detected" next to ZoomInfo's Scoop on its acquisition of Kenvue.
 - Competitors are moving this way. Crunchbase returns acquisition and growth predictions with probabilities, 6sense returns a buying stage, Lusha ranks a buying committee. None returns a cited decision with a committee and a next action.
 
-**What the prototype shows** (video 1:25). The Decisions screen takes any company and returns the decision from live ZoomInfo calls. It shows what the call replaced (calls, rows, bytes, tokens), the calls made under the hood, the full response an agent receives, and the tool definition an agent would call. Walmart returns "Pick a company first" with two candidates, because ZoomInfo has two exact "Walmart" records and no match score; nothing is spent until a person picks (video 2:26).
+**What the prototype shows** (video 5:37). The Decisions screen takes any company and returns the decision from live ZoomInfo calls. It shows what the call replaced (calls, rows, bytes, tokens), the calls made under the hood, the full response an agent receives, and the tool definition an agent would call. Walmart returns "Pick a company first" with two candidates, because ZoomInfo has two exact "Walmart" records and no match score; nothing is spent until a person picks. The video shows the same failure in Mirage's review (2:27).
 
 **Why it grows the business.**
 - **New buyers.** A company building its own agents on ChatGPT, Copilot or Agentforce needs answers, and many will never buy a ZoomInfo seat. A per-decision price reaches them.
@@ -101,15 +101,15 @@ ZoomInfo checks the policies when the agent calls, so a policy holds even for an
 - 43% of mobiles at the enterprise accounts were do-not-call, and 16% of the enterprise committee was in the EU with no consent field. Mirage had to hold European contacts with unknown consent in code.
 - Competitors have started on pieces of this: Cognism returns usage with every result, Apollo has an approval mode, Clay caps credits per rep, Common Room has an admin kill switch. No one governs a company's agents across vendors and platforms.
 
-**What the prototype shows** (video 2:59). Agents and policies lists three agents: Jordan's account review agent, the SDR team's prospecting agent and an exchange responder. Each has an owner, a platform, scopes and a daily budget. In the stand-in run:
+**What the prototype shows** (video 7:17). Agents and policies lists three agents: Jordan's account review agent, the SDR team's prospecting agent and an exchange responder. Each has an owner, a platform, scopes and a daily budget. In the stand-in run:
 - the prospecting agent's email to Dana W. is blocked, because the account review agent emailed her the same day;
 - its emails to three other Kimberly-Clark people are held and routed to Jordan, who owns the account;
 - an opted-out person is blocked, a European contact with unknown consent is held for an intro, and a record whose email conflicts with its company is blocked;
 - the agent stops verifying people when its 4-credit budget is spent.
 
-The live run in the video shows the same pattern on real ZoomInfo people: one Kimberly-Clark person blocked because the account review agent had emailed that person that morning, three others held for Jordan, one Reckitt email blocked after verification conflicted with the record, and four Henkel verifications held when the 4-credit budget ran out.
+The live run in the video shows the same pattern on real ZoomInfo people: one Kimberly-Clark person blocked because the account review agent had emailed that person that morning, three others held for Jordan, two Reckitt emails blocked after verification conflicted with the record, and four Henkel verifications held when the 4-credit budget ran out.
 
-Turning a policy off re-checks every action, and the next policy in line still catches what it should (video 3:50). The rules are code with tests.
+Turning a policy off re-checks every action, and the next policy in line still catches what it should (video 8:13). The rules are code with tests.
 
 **Why it grows the business.**
 - **A new buyer with a new budget.** Revenue operations, security and legal own agent risk. Today they have nothing to buy for it.
@@ -139,7 +139,7 @@ Turning a policy off re-checks every action, and the next policy in line still c
 - `personHasMoved` came back "Uncertain" for all 118 people I enriched, and `contactAccuracyScore` didn't separate fresh records from stale ones (the 70–84 band had more emails and phones than the 85–89 band).
 - ZoomInfo's original advantage was a contributory network: users shared contacts that kept the database current. Agents send far more messages than any user did, and each send is a fresh observation.
 
-**What the prototype shows** (video 4:12). The Truth network screen lists every correction and confirmation from Meridian's agents, with the record, what the agent saw, and the payload ZoomInfo would receive. Steps one and two (the observation and the structured correction) are real. Corroboration by other customers, the record update and credits back are simulated and marked.
+**What the prototype shows** (video 9:21). The Truth network screen lists every correction and confirmation from Meridian's agents, with the record, what the agent saw, and the payload ZoomInfo would receive. Steps one and two (the observation and the structured correction) are real. Corroboration by other customers, the record update and credits back are simulated and marked.
 
 **Why it grows the business.**
 - **Data that improves with use.** More agents send more reports, which make the data fresher, which makes agents work better. Waterfalls and crawlers don't get this, because they don't see outcomes.
@@ -168,7 +168,7 @@ Turning a policy off re-checks every action, and the next policy in line still c
 - My assumption is that buyers will use agents too, to research vendors and run shortlists. When they do, the buying signal moves from "someone at this company read about warehouse automation" to "this company is asking for three vendors by June".
 - My second assumption is that as agent-written outreach grows, buyers will filter it harder. A channel the buyer opts into keeps working when cold email doesn't.
 
-**What the prototype shows** (video 4:58). Buyer exchange shows three made-up requests. Two match Meridian, and the exchange responder answers them inside the exchange. One (fleet telematics) is passed as not a fit. "Simulate the buyer accepting" reveals the made-up company and contact role. Everything on the screen is simulated and marked.
+**What the prototype shows** (video 10:27). Buyer exchange shows three made-up requests. Two match Meridian, and the exchange responder answers them inside the exchange. One (fleet telematics) is passed as not a fit. "Simulate the buyer accepting" reveals the made-up company and contact role. Everything on the screen is simulated and marked.
 
 **Why it grows the business.**
 - **A second side to the network.** ZoomInfo would serve buyers as well as sellers. Each new buyer makes the exchange more valuable to sellers, and the reverse.
@@ -195,7 +195,7 @@ The four bets need a pricing model that grows with agent activity.
 - **Return credits for corrections** that hold (bet 3).
 - **Price the control plane per governed agent,** and the exchange per accepted conversation.
 
-The prototype's Usage and billing screen prices one day both ways, with example prices. In stand-in data, today's model charged 13 credits; the outcome model charged 9, after refunding 3 records that proved wrong and returning 1 credit for a corroborated fix. In the live run in the video (5:33), today's model charged 13 credits and the outcome model 12.5, with 3 decisions at 0.5 credit each.
+The prototype's Usage and billing screen prices one day both ways, with example prices. In stand-in data, today's model charged 13 credits; the outcome model charged 9, after refunding 3 records that proved wrong and returning 1 credit for a corroborated fix. In the live run in the video (10:51), today's model charged 13 credits and the outcome model 10, after refunding 2 records that conflicted and returning 2 credits for confirmed fixes, with 2 decisions at 0.5 credit each.
 
 **What I saw.** Contact search returns `hasEmail`, and it predicted the paid enrichment result 118 of 118 times, yet enrichment still charges for people ZoomInfo knows have no email. Reviewers complain about being charged for bad data with no credit back (8 sources). Competitors charge only when data is found (Clay's data credits, Lusha's search).
 
